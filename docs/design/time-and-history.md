@@ -33,6 +33,22 @@ So the player sees a normal day of airport life, and between one day and the nex
 
 - The date changes **all at once at midnight**: the whole day happens on one date. A short **news of the period** summary is shown at midnight (new aircraft, new technologies to research, historical events).
 
+## Start date
+
+- **Decided:** the player chooses the start date when creating a game. **1919 is the earliest** possible start.
+- **Proposal (not decided yet):** use eras as **named chapters and start points**, not as rules. Aircraft and technologies still appear on their real dates; the era only gives a name to the period, a "you entered the Jet Age" news moment, and a list of start options:
+
+| Era | Starts | Starting airport (idea) |
+|---|---|---|
+| Airmail pioneers | 1919 | Grass field, mail shed |
+| Golden age of propliners | 1933 | Small paved runway, small terminal |
+| Post-war boom | 1946 | Paved runways, terminal, tower |
+| Jet age | 1958 | Long runway, bigger terminal |
+| Wide-body era | 1970 | Large airport |
+| Modern era | 1990 | Large airport with security |
+
+- When starting in a later era, the player gets the airport and technologies that fit that year (everything before it already researched).
+
 ## Time of day matters
 
 - Flights follow a **realistic daily pattern**: more flights in the morning (and later also in the evening peak), fewer at midday, none or few at night.
@@ -59,5 +75,5 @@ The game has **no era system**: each aircraft and technology simply appears on i
 
 - With 2 or 4 years per day, a whole era can pass in a few days: is that OK, or should big events (e.g. a war) be stretched?
 - Should historical events (war, oil crisis, pandemic) be on by default, optional, or only some of them?
-- Can the player start in a later year (e.g. 1958, jet age)?
+- Eras as **chapters / start points** (proposal, waiting for the owner): see "Start date" above.
 - Does the game end at "today", or keep going with fictional future aircraft?
