@@ -7,6 +7,10 @@
 - The official repository **never ships** real brand names, logos or liveries, not even as an optional pack. This protects the project and the "FreeRunway" name.
 - Each fictional type records which real aircraft it is based on (`based_on`), so the history stays accurate and mods are easy to make.
 
+## Current list
+
+The approved fictional manufacturers and aircraft names are in [aircraft-list.md](aircraft-list.md).
+
 ## Why
 
 Aircraft manufacturers and airlines (even defunct ones) have registered trademarks, and some actively charge games for using them. History itself (dates, sizes, technology) is free to use.

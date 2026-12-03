@@ -23,6 +23,49 @@ Values were checked against public sources (December 2026). Sources often disagr
 | Lockheed Model 10 Electra | 1934 | all-metal monoplane, 2 engines | 10 passengers | 16.8 m | 11.8 m | ~305 km/h | |
 | Douglas DC-3 | 1936 | all-metal monoplane, 2 engines | 21–32 passengers | 29.0 m | 19.7 m | ~270–330 km/h | Made passenger flying profitable |
 
+## Fictional names (official game)
+
+Approved by the owner (2026-12-03). Each fictional manufacturer has the same country as the real one. Model numbers are new (real designations like "DC-3" are also trademarks); for passenger aircraft, **the number is the passenger count**.
+
+Names were searched online (December 2026) to avoid **active aviation companies**. Rejected after the search: Hawthorne (active aviation services company), Aubert (Aubert & Duval, active aerospace supplier), Sierra (active aviation companies), Cardinal (a known light-aircraft model name), Pacific (Pacific Aerospace, active manufacturer).
+
+### Manufacturers
+
+| Real | Country | Fictional |
+|---|---|---|
+| Curtiss | USA | Oriole Aeroplane Co. |
+| Airco / de Havilland | UK | Thornfield Aircraft |
+| Breguet | France | Valmont Aviation |
+| Junkers | Germany | Kessler Werke |
+| Farman | France | Delaunay Frères |
+| Fokker | Netherlands | Van Dijk Vliegtuigen |
+| Ford | USA | Hartford Motor Works |
+| Boeing | USA | Rainier Aircraft |
+| Latécoère | France | Lacombe & Cie |
+| Douglas | USA | Seabright Aircraft |
+| Lockheed | USA | Redwood Aircraft |
+
+### Aircraft
+
+| Real | Fictional | Mail packages | Passengers |
+|---|---|---|---|
+| Curtiss JN-4H "Jenny" | Oriole O-4 "Robin" | 1 | — |
+| de Havilland DH-4B | Thornfield T.4 Mailer | 4 | — |
+| Breguet 14 (mail) | Valmont V.14 Postal | 3 | — |
+| Junkers F 13 | Kessler K 4 | — | 4 |
+| Farman Goliath | Delaunay D.12 Titan | — | 12 |
+| Fokker F.VIIa-3m | Van Dijk VD.8 Trimotor | — | 8 |
+| Ford Trimotor | Hartford 15-T "Tin Swan" | — | 15 |
+| Boeing 40A | Rainier R-2 Mailwing | 11 | 2 |
+| Latécoère 28 | Lacombe L.8 Courrier | — | 8 |
+| Junkers Ju 52/3m | Kessler K 17 | — | 17 |
+| Boeing 247 | Rainier R-10 Skyliner | 4 | 10 |
+| Douglas DC-2 | Seabright SB-14 | — | 14 |
+| Lockheed Electra | Redwood RW-10 Spark | — | 10 |
+| Douglas DC-3 | Seabright SB-21 | — | 21 |
+
+Mail packages use the unit defined in [passengers-and-cargo.md](passengers-and-cargo.md) (1 package ≈ 50 kg), rounded from the real mail loads: JN-4H ~65 kg, DH-4B ~180–225 kg, Breguet 14 ~175 kg (estimate), Boeing 40A ~540 kg, Boeing 247 ~180 kg. "—" means none or unknown for now; passenger aircraft may also carry a few packages (to be decided).
+
 ## What this means for the game
 
 - **1919–1925:** small aircraft, almost only mail, short grass strips.
@@ -37,6 +80,7 @@ Values were checked against public sources (December 2026). Sources often disagr
 
 ## Sources
 
+- Mail loads: [Smithsonian Postal Museum](https://postalmuseum.si.edu/research-article/airmail-to-airlines/comparing-aircraft), [Centennial of Flight](https://centennialofflight.net/essay/Government_Role/1918-1924/POL3.htm), [Latécoère 14 (Wikipedia)](https://en.wikipedia.com/wiki/Lat%C3%A9co%C3%A8re_14)
 - Curtiss JN-4H: [Old Rhinebeck](https://oldrhinebeck.org/?p=6969), [Smithsonian](https://airandspace.si.edu/multimedia-gallery/si-2008-362hjpg), [Google Arts & Culture](https://artsandculture.google.com/asset/model-static-curtiss-jn-4h-mailplane/kQG5yrJAiMqtfg?hl=en)
 - DH-4: [Wikipedia](https://en.wikipedia.com/wiki/DH.4), [Smithsonian Postal Museum](https://postalmuseum.si.edu/de-havilland-dh-4)
 - Breguet 14: [Wikipedia](https://en.wikipedia.org/wiki/Breguet_14), [flyingmachines.ru](https://flyingmachines.ru/Site2/Crafts/Craft30149.htm)

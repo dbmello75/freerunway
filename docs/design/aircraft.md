@@ -22,7 +22,7 @@
 | `requires` | planned | Technologies the airport needs for this type |
 | `min_runway_length` | planned | Shortest runway it can use |
 | `runway_surface` | planned | Grass is OK, or needs paved runway |
-| `mail_capacity`, `passengers`, `cargo` | planned | What it carries |
+| `mail_packages`, `passengers` | planned | What it carries (mail in packages of ~50 kg) |
 | `size_class` | planned | Which stands fit it (small / medium / large / very large) |
 | `noise` | planned | For neighbours/complaints later |
 | `based_on` | planned | Real aircraft it represents (for documentation and mods) |
