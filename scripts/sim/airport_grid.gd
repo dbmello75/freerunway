@@ -1,6 +1,6 @@
 class_name AirportGrid
 extends RefCounted
-## Dados do terreno do aeroporto. Não sabe nada de gráficos.
+## Airport terrain data. Knows nothing about graphics.
 
 signal changed(cell: Vector2i)
 signal rebuilt
@@ -15,7 +15,7 @@ const DIRS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), 
 
 var width: int
 var height: int
-var cells: Dictionary = {}  # Vector2i -> tipo (int)
+var cells: Dictionary = {}  # Vector2i -> type (int)
 
 
 func _init(w: int = 64, h: int = 64) -> void:
@@ -57,16 +57,16 @@ static func world_to_cell(p: Vector3) -> Vector2i:
 static func type_name(t: int) -> String:
 	match t:
 		RUNWAY:
-			return "Pista"
+			return "Runway"
 		TAXIWAY:
 			return "Taxiway"
 		STAND:
-			return "Estacionamento"
-	return "Grama"
+			return "Stand"
+	return "Grass"
 
 
-## Encontra todas as pistas (blocos de pista ligados entre si).
-## Cada item: {"cells": Array ordenado, "valid": bool, "reason": String, "key": String}
+## Finds all runways (connected groups of runway tiles).
+## Each item: {"cells": sorted Array, "valid": bool, "reason": String, "key": String}
 func find_runways(min_len: int) -> Array:
 	var seen := {}
 	var result := []
@@ -104,13 +104,13 @@ func _describe_runway(comp: Array, min_len: int) -> Dictionary:
 	elif same_col:
 		comp.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.y < b.y)
 	else:
-		info.reason = "A pista precisa ser uma linha reta."
-		info.key = "torta_%s" % str(first)
+		info.reason = "A runway must be a straight line."
+		info.key = "bent_%s" % str(first)
 		return info
 	info.cells = comp
 	info.key = "%s_%s" % [str(comp[0]), str(comp[comp.size() - 1])]
 	if comp.size() < min_len:
-		info.reason = "Pista curta demais (%d de %d blocos)." % [comp.size(), min_len]
+		info.reason = "Runway too short (%d of %d tiles)." % [comp.size(), min_len]
 		return info
 	info.valid = true
 	return info

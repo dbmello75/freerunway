@@ -1,5 +1,5 @@
 extends Node3D
-## Liga tudo: simulação, desenho do mundo, câmera, aviões e interface.
+## Wires everything together: simulation, world drawing, camera, aircraft and UI.
 
 const CameraRig := preload("res://scripts/view/camera_rig.gd")
 const WorldView := preload("res://scripts/view/world_view.gd")
@@ -59,7 +59,7 @@ func _ready() -> void:
 	camera_rig.focus_on(AirportGrid.cell_to_world(Vector2i(31, 32)))
 	hud.set_tool(TOOL_SELECT)
 	hud.set_speed(1.0)
-	hud.show_message("Bem-vindo! Já tem um aeroporto pequeno para começar.")
+	hud.show_message("Welcome! You start with a small airport.")
 
 
 func _make_environment() -> void:
@@ -93,11 +93,11 @@ func _make_environment() -> void:
 func _load_aircraft_types() -> Array:
 	var path := "res://data/aircraft.json"
 	if not FileAccess.file_exists(path):
-		push_error("Arquivo de aviões não encontrado: " + path)
+		push_error("Aircraft data file not found: " + path)
 		return []
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(data) != TYPE_ARRAY:
-		push_error("aircraft.json inválido")
+		push_error("Invalid aircraft.json")
 		return []
 	return data
 
@@ -127,7 +127,7 @@ func _update_hover() -> void:
 	hover_cell = AirportGrid.world_to_cell(hit)
 	hover_valid = grid.in_bounds(hover_cell)
 	if hover_valid:
-		var txt := "Bloco (%d, %d): %s" % [hover_cell.x, hover_cell.y, AirportGrid.type_name(grid.get_type(hover_cell))]
+		var txt := "Tile (%d, %d): %s" % [hover_cell.x, hover_cell.y, AirportGrid.type_name(grid.get_type(hover_cell))]
 		for ac in sim.aircraft:
 			var a: Aircraft = ac
 			if AirportGrid.world_to_cell(a.position) == hover_cell and a.position.y < 1.0:
@@ -154,9 +154,9 @@ func _update_preview() -> void:
 	world_view.show_preview(cells, key)
 	if dragging:
 		if cost >= 0:
-			hud.set_hover_text("%d blocos   Custo: $%d" % [cells.size(), cost])
+			hud.set_hover_text("%d tiles   Cost: $%d" % [cells.size(), cost])
 		else:
-			hud.set_hover_text("%d blocos   Reembolso: $%d" % [cells.size(), -cost])
+			hud.set_hover_text("%d tiles   Refund: $%d" % [cells.size(), -cost])
 
 
 func _tool_tile_type() -> int:
@@ -170,7 +170,7 @@ func _tool_tile_type() -> int:
 	return AirportGrid.EMPTY
 
 
-# ---------------------------------------------------------------- entrada
+# ---------------------------------------------------------------- input
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -224,7 +224,7 @@ func _set_speed(mult: float) -> void:
 	hud.set_speed(mult)
 
 
-# ---------------------------------------------------------------- eventos da simulação
+# ---------------------------------------------------------------- simulation events
 
 func _on_message(text: String) -> void:
 	hud.show_message(text)
@@ -244,23 +244,23 @@ func _on_aircraft_removed(ac: Aircraft) -> void:
 		aircraft_views.erase(ac)
 
 
-# ---------------------------------------------------------------- salvar
+# ---------------------------------------------------------------- save / load
 
 func _save() -> void:
 	if sim.save_to_file(SAVE_PATH):
-		hud.show_message("Jogo salvo. (Aviões em voo não são salvos ainda.)")
+		hud.show_message("Game saved. (Aircraft in flight are not saved yet.)")
 	else:
-		hud.show_message("Não consegui salvar o jogo.")
+		hud.show_message("Could not save the game.")
 
 
 func _load() -> void:
 	if sim.load_from_file(SAVE_PATH):
-		hud.show_message("Jogo carregado.")
+		hud.show_message("Game loaded.")
 	else:
-		hud.show_message("Nenhum jogo salvo encontrado.")
+		hud.show_message("No saved game found.")
 
 
 func _new_game() -> void:
 	sim.load_dict({})
 	sim.build_starter_airport()
-	hud.show_message("Novo jogo começado.")
+	hud.show_message("New game started.")

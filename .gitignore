@@ -11,6 +11,6 @@ export_credentials.cfg
 *.exe
 *.pck
 
-# Sistema
+# System
 .DS_Store
 *~

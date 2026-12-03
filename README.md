@@ -3,8 +3,6 @@
 **An open source 3D airport tycoon game, made with Godot 4.**
 Build runways, taxiways and stands, and watch your airport come to life.
 
-> 🇧🇷 [Versão em português abaixo](#português)
-
 **Status:** early prototype (phase 1). Expect bugs and missing features. Contributions are welcome!
 
 ## Features (phase 1)
@@ -18,7 +16,7 @@ Build runways, taxiways and stands, and watch your airport come to life.
 
 ## Running the game
 
-1. Install [Godot 4.3 or newer](https://godotengine.org/download) (the standard version, not .NET).
+1. Install [Godot 4.3 or newer](https://godotengine.org/download) (the standard version, not .NET). On Ubuntu-based Linux you can also use `flatpak install flathub org.godotengine.Godot`.
 2. Clone this repository.
 3. In Godot, click **Import**, pick `project.godot` and click **Import & Edit**.
 4. Press **F5** to play.
@@ -64,31 +62,3 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Code:** [GNU GPL v3.0](LICENSE)
 - **Name and logo:** "FreeRunway" and its logo are trademarks of the project owner and are **not** covered by the GPL. See [TRADEMARK.md](TRADEMARK.md).
 
----
-
-## Português
-
-**Jogo open source de construir e administrar aeroportos em 3D, feito com Godot 4.**
-
-**Situação:** protótipo inicial (fase 1). Contribuições são bem-vindas!
-
-### Como jogar
-
-1. Instale o [Godot 4.3 ou mais novo](https://godotengine.org/download), a versão normal (não a .NET). No Zorin/Ubuntu também dá para instalar com `flatpak install flathub org.godotengine.Godot`.
-2. Clone este repositório.
-3. No Godot, clique em **Importar**, escolha o `project.godot` e clique em **Importar e Editar**.
-4. Aperte **F5** para jogar.
-
-### Regras de construção
-
-- A pista precisa ser uma linha **reta** com pelo menos **8 blocos**.
-- A taxiway liga a pista aos estacionamentos. O avião não atravessa a pista taxiando.
-- O estacionamento precisa encostar numa taxiway.
-
-### Controles
-
-Botão direito ou Q/E giram a câmera; WASD anda; a rodinha dá zoom; R/F inclinam a câmera. As teclas 1/2/3/4 escolhem pista, taxiway, estacionamento e demolir. Espaço pausa, F5 salva, F9 carrega e H mostra a ajuda.
-
-### Licença
-
-O código é livre (GPL v3). O nome "FreeRunway" e o logo são marcas do dono do projeto (veja [TRADEMARK.md](TRADEMARK.md)).

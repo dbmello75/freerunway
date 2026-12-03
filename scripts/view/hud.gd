@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Interface: barra de cima (dinheiro, hora), barra de baixo (ferramentas) e mensagens.
+## UI: top bar (money, time), bottom bar (tools) and messages.
 
 signal tool_selected(tool: int)
 signal speed_selected(mult: float)
@@ -8,31 +8,31 @@ signal load_requested
 signal new_game_requested
 
 const TOOL_NAMES := {
-	0: "Selecionar (Esc)",
-	1: "Pista (1)",
+	0: "Select (Esc)",
+	1: "Runway (1)",
 	2: "Taxiway (2)",
-	3: "Estacionamento (3)",
-	4: "Demolir (4)",
+	3: "Stand (3)",
+	4: "Demolish (4)",
 }
 
-const HELP_TEXT := """CONTROLES
-Câmera
-  Botão direito + arrastar: girar
-  Botão do meio + arrastar ou WASD: andar
-  Rodinha: zoom   Q / E: girar   R / F: inclinar
+const HELP_TEXT := """CONTROLS
+Camera
+  Right mouse + drag: rotate
+  Middle mouse + drag or WASD: pan
+  Mouse wheel: zoom   Q / E: rotate   R / F: tilt
 
-Construir
-  1 Pista   2 Taxiway   3 Estacionamento   4 Demolir
-  Clique e arraste para fazer uma linha reta.
-  Esc: parar de construir
+Build
+  1 Runway   2 Taxiway   3 Stand   4 Demolish
+  Click and drag to make a straight line.
+  Esc: stop building
 
-Jogo
-  Espaço: pausar   F5: salvar   F9: carregar   H: esta ajuda
+Game
+  Space: pause   F5: save   F9: load   H: this help
 
-Como funciona
-  A pista precisa ser reta, com pelo menos 8 blocos.
-  Ligue a pista a estacionamentos usando taxiway.
-  O estacionamento precisa encostar numa taxiway."""
+How it works
+  A runway must be straight and at least 8 tiles long.
+  Connect the runway to stands with taxiways.
+  A stand must touch a taxiway."""
 
 var money_label: Label
 var clock_label: Label
@@ -47,7 +47,7 @@ var _msg_time := 0.0
 
 
 func _ready() -> void:
-	# Barra de cima
+	# Top bar
 	var top := PanelContainer.new()
 	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	add_child(top)
@@ -59,7 +59,7 @@ func _ready() -> void:
 	stats_label = _label(top_box, 18)
 	status_label = _label(top_box, 18)
 
-	# Barra de baixo
+	# Bottom bar
 	var bottom := PanelContainer.new()
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -82,7 +82,7 @@ func _ready() -> void:
 
 	bottom_box.add_child(VSeparator.new())
 	var speed_group := ButtonGroup.new()
-	for entry in [["Pausa", 0.0], ["1x", 1.0], ["2x", 2.0], ["4x", 4.0]]:
+	for entry in [["Pause", 0.0], ["1x", 1.0], ["2x", 2.0], ["4x", 4.0]]:
 		var b := Button.new()
 		b.text = entry[0]
 		b.toggle_mode = true
@@ -94,7 +94,7 @@ func _ready() -> void:
 		speed_buttons[mult] = b
 
 	bottom_box.add_child(VSeparator.new())
-	for entry in [["Salvar (F5)", "save"], ["Carregar (F9)", "load"], ["Novo jogo", "new"], ["Ajuda (H)", "help"]]:
+	for entry in [["Save (F5)", "save"], ["Load (F9)", "load"], ["New game", "new"], ["Help (H)", "help"]]:
 		var b := Button.new()
 		b.text = entry[0]
 		b.focus_mode = Control.FOCUS_NONE
@@ -102,7 +102,7 @@ func _ready() -> void:
 		b.pressed.connect(func() -> void: _on_action(action))
 		bottom_box.add_child(b)
 
-	# Info do bloco embaixo do mouse
+	# Info about the tile under the mouse
 	hover_label = Label.new()
 	hover_label.anchor_left = 0.0
 	hover_label.anchor_right = 0.0
@@ -117,7 +117,7 @@ func _ready() -> void:
 	hover_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	add_child(hover_label)
 
-	# Mensagens
+	# Messages
 	msg_label = Label.new()
 	msg_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	msg_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -128,7 +128,7 @@ func _ready() -> void:
 	msg_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	add_child(msg_label)
 
-	# Ajuda
+	# Help
 	help_panel = PanelContainer.new()
 	help_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
 	help_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -187,11 +187,11 @@ func set_hover_text(text: String) -> void:
 
 
 func update_from(sim: Simulation) -> void:
-	money_label.text = "Dinheiro: $%s" % _fmt_money(sim.money)
+	money_label.text = "Money: $%s" % _fmt_money(sim.money)
 	var h := int(sim.minutes) / 60
 	var m := int(sim.minutes) % 60
-	clock_label.text = "Dia %d   %02d:%02d" % [sim.day, h, m]
-	stats_label.text = "Pousos: %d   Decolagens: %d   Aviões: %d" % [sim.stats.landed, sim.stats.departed, sim.aircraft.size()]
+	clock_label.text = "Day %d   %02d:%02d" % [sim.day, h, m]
+	stats_label.text = "Landings: %d   Takeoffs: %d   Aircraft: %d" % [sim.stats.landed, sim.stats.departed, sim.aircraft.size()]
 	var runways := sim.get_runways()
 	var ok := 0
 	var problem := ""
@@ -201,9 +201,9 @@ func update_from(sim: Simulation) -> void:
 		elif problem == "":
 			problem = rw.reason
 	if problem != "":
-		status_label.text = "Pistas OK: %d   (%s)" % [ok, problem]
+		status_label.text = "Runways OK: %d   (%s)" % [ok, problem]
 	else:
-		status_label.text = "Pistas OK: %d" % ok
+		status_label.text = "Runways OK: %d" % ok
 
 
 func _process(delta: float) -> void:
@@ -222,5 +222,5 @@ static func _fmt_money(v: int) -> String:
 		out = s[i] + out
 		count += 1
 		if count % 3 == 0 and i > 0:
-			out = "." + out
+			out = "," + out
 	return ("-" if neg else "") + out

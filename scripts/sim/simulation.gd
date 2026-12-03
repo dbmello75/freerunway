@@ -1,7 +1,7 @@
 class_name Simulation
 extends RefCounted
-## Toda a lógica do jogo: dinheiro, relógio, construção e aviões.
-## Não depende de gráficos, então dá para testar sem abrir o jogo.
+## All the game logic: money, clock, building and aircraft.
+## Does not depend on graphics, so it can be tested without opening the game.
 
 signal message(text: String)
 signal aircraft_added(ac: Aircraft)
@@ -24,7 +24,7 @@ var money: int = 150000
 var minutes: float = 6.0 * 60.0
 var day: int = 1
 var stats := {"landed": 0, "departed": 0}
-var runway_locks := {}  # chave da pista -> Aircraft
+var runway_locks := {}  # runway key -> Aircraft
 var stand_reserved := {}  # Vector2i -> Aircraft
 var rng := RandomNumberGenerator.new()
 var spawn_timer: float = 3.0
@@ -71,7 +71,7 @@ func valid_runways() -> Array:
 	return get_runways().filter(func(r: Dictionary) -> bool: return r.valid)
 
 
-# ---------------------------------------------------------------- tempo
+# ---------------------------------------------------------------- time
 
 func tick(dt: float) -> void:
 	while dt > 0.0:
@@ -93,7 +93,7 @@ func _step(dt: float) -> void:
 		_update_aircraft(ac, dt)
 
 
-# ---------------------------------------------------------------- construção
+# ---------------------------------------------------------------- building
 
 func line_cells(a: Vector2i, b: Vector2i) -> Array:
 	var out: Array = []
@@ -137,17 +137,17 @@ func apply_build(cells_list: Array, t: int) -> void:
 		targets.append(cell)
 	if targets.is_empty():
 		if blocked > 0:
-			message.emit("Não dá: tem avião usando esses blocos.")
+			message.emit("Cannot do that: an aircraft is using these tiles.")
 		return
 	var net := build_cost(targets, t)
 	if net > money:
-		message.emit("Dinheiro insuficiente: precisa de $%d." % net)
+		message.emit("Not enough money: you need $%d." % net)
 		return
 	money -= net
 	for c in targets:
 		grid.set_type(c, t)
 	if blocked > 0:
-		message.emit("%d bloco(s) ignorado(s) porque tem avião usando." % blocked)
+		message.emit("%d tile(s) skipped because an aircraft is using them." % blocked)
 
 
 func is_cell_busy(c: Vector2i) -> bool:
@@ -159,7 +159,7 @@ func is_cell_busy(c: Vector2i) -> bool:
 
 
 func build_starter_airport() -> void:
-	# Aeroporto inicial de presente, para já ver aviões pousando.
+	# Free starter airport, so aircraft start landing right away.
 	var y_rw := 30
 	for x in range(22, 42):
 		grid.set_type(Vector2i(x, y_rw), AirportGrid.RUNWAY)
@@ -172,7 +172,7 @@ func build_starter_airport() -> void:
 		grid.set_type(Vector2i(x, 34), AirportGrid.STAND)
 
 
-# ---------------------------------------------------------------- chegadas
+# ---------------------------------------------------------------- arrivals
 
 func _warn(text: String) -> void:
 	if text != _last_warning:
@@ -204,7 +204,7 @@ func _try_spawn_arrival() -> void:
 		return
 	var runways := valid_runways()
 	if runways.is_empty():
-		_warn("Construa uma pista reta com pelo menos %d blocos." % MIN_RUNWAY_LEN)
+		_warn("Build a straight runway at least %d tiles long." % MIN_RUNWAY_LEN)
 		return
 	var any_free_runway := false
 	for rw in runways:
@@ -222,7 +222,7 @@ func _try_spawn_arrival() -> void:
 		_last_warning = ""
 		return
 	if any_free_runway:
-		_warn("Nenhum estacionamento livre ligado à pista por taxiway.")
+		_warn("No free stand connected to the runway by taxiway.")
 
 
 func _plan_arrival(cells_list: Array) -> Dictionary:
@@ -271,7 +271,7 @@ func _spawn_arrival(rw: Dictionary, cells_list: Array, plan: Dictionary) -> void
 	aircraft_added.emit(ac)
 
 
-# ---------------------------------------------------------------- partidas
+# ---------------------------------------------------------------- departures
 
 func _plan_departure(ac: Aircraft, from_cell: Vector2i) -> bool:
 	var runway_of := {}
@@ -311,7 +311,7 @@ func _plan_departure(ac: Aircraft, from_cell: Vector2i) -> bool:
 	return true
 
 
-# ---------------------------------------------------------------- aviões
+# ---------------------------------------------------------------- aircraft
 
 func _update_aircraft(ac: Aircraft, dt: float) -> void:
 	var t: Dictionary = ac.type
@@ -342,7 +342,7 @@ func _update_aircraft(ac: Aircraft, dt: float) -> void:
 				var fee := int(t.fee)
 				money += fee
 				stats.landed += 1
-				message.emit("%s pousou e estacionou (+$%d)." % [ac.callsign, fee])
+				message.emit("%s landed and parked (+$%d)." % [ac.callsign, fee])
 		Aircraft.State.PARKED:
 			ac.timer -= dt
 			if ac.timer <= 0.0:
@@ -355,7 +355,7 @@ func _update_aircraft(ac: Aircraft, dt: float) -> void:
 					ac.timer = 3.0
 					if not ac.warned:
 						ac.warned = true
-						message.emit("%s não acha caminho até uma pista." % ac.callsign)
+						message.emit("%s cannot find a path to a runway." % ac.callsign)
 		Aircraft.State.TAXI_OUT:
 			ac.speed = float(t.taxi_speed)
 			if _move_along(ac, dt):
@@ -395,7 +395,7 @@ func _update_aircraft(ac: Aircraft, dt: float) -> void:
 				var fee := int(t.fee) / 2
 				money += fee
 				stats.departed += 1
-				message.emit("%s decolou (+$%d)." % [ac.callsign, fee])
+				message.emit("%s took off (+$%d)." % [ac.callsign, fee])
 		Aircraft.State.CLIMB:
 			ac.speed = float(t.takeoff_speed) * 1.3
 			if _move_along(ac, dt):
@@ -441,7 +441,7 @@ func _to_world(cells_list: Array) -> Array:
 	return out
 
 
-# ---------------------------------------------------------------- salvar / carregar
+# ---------------------------------------------------------------- save / load
 
 func to_dict() -> Dictionary:
 	var cells_out: Array = []

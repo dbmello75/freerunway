@@ -1,7 +1,7 @@
 [
 	{
 		"id": "prop_small",
-		"name": "Bimotor a hélice",
+		"name": "Twin propeller",
 		"engine": "prop",
 		"length": 12.0,
 		"wingspan": 16.0,
@@ -15,7 +15,7 @@
 	},
 	{
 		"id": "jet_regional",
-		"name": "Jato regional",
+		"name": "Regional jet",
 		"engine": "jet",
 		"length": 18.0,
 		"wingspan": 17.0,

@@ -1,6 +1,6 @@
 extends Node3D
-## Modelo 3D simples de um avião, montado com formas básicas.
-## Só lê a posição do Aircraft; quem move é a simulação.
+## Simple 3D aircraft model, built from basic shapes.
+## It only reads the Aircraft position; the simulation does the moving.
 
 var ac: Aircraft
 var label: Label3D
@@ -22,7 +22,7 @@ func setup(p_ac: Aircraft) -> void:
 	var dark_mat := _mat(Color(0.2, 0.22, 0.25))
 	var glass_mat := _mat(Color(0.1, 0.15, 0.25), 0.2)
 
-	# Fuselagem (o nariz aponta para -Z)
+	# Fuselage (the nose points to -Z)
 	var fus := CylinderMesh.new()
 	fus.top_radius = r
 	fus.bottom_radius = r
@@ -42,7 +42,7 @@ func setup(p_ac: Aircraft) -> void:
 	cone.height = length * 0.25
 	_part(cone, Vector3(0, r * 0.15, length * 0.425), Vector3(deg_to_rad(90), 0, 0), body_mat)
 
-	# Asas e cauda
+	# Wings and tail
 	var wing := BoxMesh.new()
 	wing.size = Vector3(span, r * 0.3, length * 0.15)
 	_part(wing, Vector3(0, -r * 0.35, -length * 0.02), Vector3.ZERO, body_mat)
@@ -53,7 +53,7 @@ func setup(p_ac: Aircraft) -> void:
 	fin.size = Vector3(r * 0.25, length * 0.17, length * 0.12)
 	_part(fin, Vector3(0, r + length * 0.07, length * 0.47), Vector3.ZERO, tail_mat)
 
-	# Motores
+	# Engines
 	var engine_x := span * 0.27
 	if str(t.get("engine", "jet")) == "prop":
 		for side in [-1, 1]:
@@ -74,7 +74,7 @@ func setup(p_ac: Aircraft) -> void:
 			eng.height = length * 0.16
 			_part(eng, Vector3(side * engine_x, -r * 0.95, -length * 0.08), Vector3(deg_to_rad(90), 0, 0), dark_mat)
 
-	# Rodas
+	# Wheels
 	for p in [Vector3(0, -r - 0.35, -length * 0.33), Vector3(r * 0.9, -r - 0.35, 0), Vector3(-r * 0.9, -r - 0.35, 0)]:
 		var wheel := CylinderMesh.new()
 		wheel.top_radius = 0.35
@@ -82,7 +82,7 @@ func setup(p_ac: Aircraft) -> void:
 		wheel.height = 0.3
 		_part(wheel, p, Vector3(0, 0, deg_to_rad(90)), dark_mat)
 
-	# Nome do voo
+	# Flight callsign
 	label = Label3D.new()
 	label.text = ac.callsign
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED

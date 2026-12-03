@@ -1,9 +1,9 @@
 class_name Pathfinder
 extends RefCounted
-## Busca de caminhos no chão (taxi).
-## Regras:
-## - Estacionamento só se liga a taxiway, e só entra nele se for o destino.
-## - Pista só pode ser o ponto de partida ou o destino (não se atravessa pista taxiando).
+## Ground pathfinding (taxi).
+## Rules:
+## - A stand only connects to a taxiway, and is only entered if it is the destination.
+## - A runway can only be the start or the destination (aircraft never taxi across a runway).
 
 
 static func taxi_path(grid: AirportGrid, start: Vector2i, is_goal: Callable) -> Array:

@@ -1,5 +1,5 @@
 extends Node3D
-## Desenha o terreno, pistas, taxiways e estacionamentos a partir do AirportGrid.
+## Draws the terrain, runways, taxiways and stands from the AirportGrid.
 
 const GROUND_SHADER := """
 shader_type spatial;
@@ -80,7 +80,7 @@ func _make_ground() -> void:
 	ground_material.set_shader_parameter("cell", AirportGrid.CELL_SIZE)
 	mi.material_override = ground_material
 	add_child(mi)
-	# Grama fora da área construível
+	# Grass outside the buildable area
 	var outer := MeshInstance3D.new()
 	var om := PlaneMesh.new()
 	om.size = size * 4.0
@@ -157,7 +157,7 @@ func _build_runway(root: Node3D, c: Vector2i, s: float) -> void:
 			neighbors += 1
 	var y := 0.23
 	if neighbors <= 1:
-		# Cabeceira: faixas brancas
+		# Threshold: white stripes
 		for i in range(-3, 4):
 			var off := i * s * 0.12
 			if horiz:
@@ -165,12 +165,12 @@ func _build_runway(root: Node3D, c: Vector2i, s: float) -> void:
 			else:
 				_box(root, Vector3(s * 0.06, 0.03, s * 0.5), Vector3(off, y, 0), mats["white"])
 	else:
-		# Linha central tracejada
+		# Dashed center line
 		if horiz:
 			_box(root, Vector3(s * 0.45, 0.03, s * 0.05), Vector3(0, y, 0), mats["white"])
 		else:
 			_box(root, Vector3(s * 0.05, 0.03, s * 0.45), Vector3(0, y, 0), mats["white"])
-	# Bordas laterais
+	# Side edges
 	if horiz:
 		_box(root, Vector3(s, 0.03, s * 0.03), Vector3(0, y, s * 0.46), mats["white"])
 		_box(root, Vector3(s, 0.03, s * 0.03), Vector3(0, y, -s * 0.46), mats["white"])
@@ -216,7 +216,7 @@ func _build_stand(root: Node3D, c: Vector2i, s: float) -> void:
 		break
 
 
-# ---------------------------------------------------------------- cursor / prévia
+# ---------------------------------------------------------------- cursor / preview
 
 func show_cursor(c: Vector2i, visible_flag: bool) -> void:
 	cursor.visible = visible_flag and grid.in_bounds(c)

@@ -10,7 +10,6 @@
 - This applies **even when the request is given in Portuguese, Spanish or any other language**: translate the content into English before writing it into the project.
 - The only exception is the conversation itself: talk to each person in their own language (see below).
 - Translations of the game (e.g. Portuguese) will come later through Godot's translation system (`tr()`), never as hardcoded text.
-- Existing non-English text (comments, UI strings, docs) should be translated to English when you touch it.
 
 ## Who the owner is and how to work with him
 
@@ -56,7 +55,7 @@ Sky Haven died because its architecture made every change hard and caused bugs. 
    `godot --headless --path . -s res://tests/run_tests.gd`
    (the first time, import the project: `godot --headless --path . --import`, or open it in the editor, so the `class_name`s are registered).
 5. GDScript with static types where practical, **tab** indentation. Identifiers, comments and strings in English (see "Project language").
-6. UI text is currently hardcoded in Portuguese in the code; it must be translated to English and, later, moved to Godot translations (`tr()`), with English as the base language and Portuguese as a translation.
+6. UI text is currently hardcoded in English in the code; later it will move to Godot translations (`tr()`), with English as the base language and Portuguese as a translation.
 
 ## Structure
 

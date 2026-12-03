@@ -1,10 +1,10 @@
 extends Node3D
-## Câmera livre: gira, aproxima, afasta e anda pelo mapa.
-## - Botão direito + arrastar: girar
-## - Botão do meio + arrastar (ou WASD / setas): andar
-## - Rodinha do mouse: zoom
-## - Q / E: girar
-## - R / F: inclinar para cima / para baixo
+## Free camera: rotates, zooms in and out, and pans across the map.
+## - Right mouse + drag: rotate
+## - Middle mouse + drag (or WASD / arrow keys): pan
+## - Mouse wheel: zoom
+## - Q / E: rotate
+## - R / F: tilt up / down
 
 var yaw: float = deg_to_rad(35.0)
 var pitch: float = deg_to_rad(48.0)
@@ -81,7 +81,7 @@ func focus_on(p: Vector3) -> void:
 
 
 func _pan(v: Vector2) -> void:
-	# v.x = para a direita na tela, v.y = para baixo na tela
+	# v.x = right on screen, v.y = down on screen
 	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
 	var forward := Vector3(-sin(yaw), 0.0, -cos(yaw))
 	target += right * v.x - forward * v.y

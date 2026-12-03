@@ -30,4 +30,4 @@ AI-assisted contributions are welcome. The project rules for AI coding agents ar
 
 ---
 
-**Português:** contribuições em português são bem-vindas também! Abra uma issue ou um pull request no idioma que preferir.
+**Language:** everything in this project (code, comments, UI text, docs, commit messages, issues and pull requests) is written in English. Translations of the game itself will be added later through Godot's translation system.
