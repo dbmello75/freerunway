@@ -17,7 +17,7 @@
 
 - The project owner (GitHub: dbmello75) **does not know how to program** (he knows a little Python). **The AI agent writes the code**; the owner tests it and says what is right or wrong.
 - **Talk to him in Portuguese**, in plain language, without unnecessary jargon. (The project files are still written in English.)
-- He uses **Zorin OS 18** (based on Ubuntu). Godot is installed via Flatpak or the software store (the command may be `godot`, `godot4` or `flatpak run org.godotengine.Godot`; check before using it).
+- He uses **Zorin OS 18** (based on Ubuntu). Godot 4.7 is installed via Flatpak: the command is `flatpak run org.godotengine.Godot` (e.g. `flatpak run org.godotengine.Godot --headless --path . -s res://tests/run_tests.gd`).
 - The agent usually **cannot see the game screen**. Run the game/tests from the terminal and read the errors; for visual things, ask him to look and describe it (or send a screenshot).
 - Before big changes, explain the plan in a few lines. Afterwards, say what changed and **what he should test**.
 - Make small commits with clear messages (in English). Only push when he asks or agrees.
@@ -54,8 +54,9 @@ Sky Haven died because its architecture made every change hard and caused bugs. 
 4. **Automated tests** in `tests/run_tests.gd` for all new logic. Run with:
    `godot --headless --path . -s res://tests/run_tests.gd`
    (the first time, import the project: `godot --headless --path . --import`, or open it in the editor, so the `class_name`s are registered).
-5. GDScript with static types where practical, **tab** indentation. Identifiers, comments and strings in English (see "Project language").
-6. UI text is currently hardcoded in English in the code; later it will move to Godot translations (`tr()`), with English as the base language and Portuguese as a translation.
+5. Commit the `.uid` files Godot creates next to scripts (Godot 4.4+ uses them for references).
+6. GDScript with static types where practical, **tab** indentation. Identifiers, comments and strings in English (see "Project language").
+7. UI text is currently hardcoded in English in the code; later it will move to Godot translations (`tr()`), with English as the base language and Portuguese as a translation.
 
 ## Structure
 
@@ -82,4 +83,4 @@ CLAUDE.md              just points to AGENTS.md
 
 ## Current state
 
-Phase 1 (prototype) is written but **has not been tested in Godot yet** — the first step is to open the project, run the tests and the game, and fix whatever shows up. See `docs/DESIGN.md` for the game rules, known limitations and next phases.
+Phase 1 (prototype): the automated tests pass and the game starts without script errors (headless, Godot 4.7). It **has not been checked visually yet** — the owner needs to play it and report what looks wrong. See `docs/DESIGN.md` for the game rules, known limitations and next phases.
