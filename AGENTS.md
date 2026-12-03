@@ -68,6 +68,8 @@ scripts/view/
 data/aircraft.json     tipos de avião
 tests/run_tests.gd     testes da simulação
 docs/DESIGN.md         design do jogo e roteiro
+AGENTS.md              instruções para agentes de IA (este arquivo)
+CLAUDE.md              só aponta para o AGENTS.md
 ```
 
 ## Estado atual
