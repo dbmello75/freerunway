@@ -2,7 +2,7 @@
 
 Real aircraft that will be the basis for the game's aircraft types. **The official game will use fictional names** (see [names-and-mods.md](names-and-mods.md)); this list records the real references so the history stays accurate.
 
-Values were checked against public sources (December 2026), but **sources often disagree** (different variants, max vs cruise speed). Values marked with `?` are uncertain and must be checked again before going into `data/aircraft.json`.
+Values were checked against public sources (December 2026). Sources often disagree (different variants, max vs cruise speed), and that is fine: **close to history is enough** (a year or a few percent off makes no difference to the game). Values marked with `?` are rough estimates.
 
 ## 1918–1936: first mail and passenger aircraft
 

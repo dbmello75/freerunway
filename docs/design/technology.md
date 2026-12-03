@@ -33,7 +33,7 @@
 | Baggage systems | 1960s+ | More passengers per hour |
 | Security screening | 1970s | Required for passengers from then on |
 
-Years are rough references; they will be checked against history before going into the data file.
+Years are rough references; close to history is enough.
 
 ## Open questions
 
