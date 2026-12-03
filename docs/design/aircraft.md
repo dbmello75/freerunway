@@ -1,0 +1,41 @@
+# Aircraft
+
+## Decided
+
+- Aircraft types are **data** (`data/aircraft.json`), so new ones and mods don't need code changes.
+- Each type is based on a real aircraft of its era (year, size, capacity, speed, runway need), with a **fictional name** (see [names-and-mods.md](names-and-mods.md)).
+- Each type has an **entry year** (when it starts flying) and a **retirement year** (when it stops showing up).
+
+## Data per aircraft type (current and planned)
+
+| Field | Status | Meaning |
+|---|---|---|
+| `id`, `name` | exists | Identifier and displayed name |
+| `engine` | exists | `prop` or `jet` (later: `turboprop`) |
+| `length`, `wingspan` | exists | Size in meters (affects stands) |
+| `approach_speed`, `taxi_speed`, `takeoff_speed` | exists | Speeds in m/s |
+| `fee`, `boarding_time` | exists | Payment and time at the stand |
+| `body_color`, `tail_color` | exists | Placeholder visuals |
+| `year_from`, `year_to` | planned | Years when the type is in service |
+| `min_runway_length` | planned | Shortest runway it can use |
+| `runway_surface` | planned | Grass is OK, or needs paved runway |
+| `mail_capacity`, `passengers`, `cargo` | planned | What it carries |
+| `size_class` | planned | Which stands fit it (small / medium / large / very large) |
+| `noise` | planned | For neighbours/complaints later |
+| `based_on` | planned | Real aircraft it represents (for documentation and mods) |
+
+## Flight cycle (current, phase 1)
+
+1. **Approach:** spawns in the air, aligned with the runway, ~420 m away and 70 m high. Only spawns if there is a free runway and a free stand reachable by taxiway.
+2. **Landing:** touches down at the threshold and brakes until the chosen exit (preferably after 45% of the runway).
+3. **Taxi to the stand.**
+4. **Boarding:** waits `boarding_time` seconds. Pays the `fee` when parking.
+5. **Taxi to the runway**, stopping at the last taxiway tile (holding point).
+6. **Waits for the runway to be free** (one aircraft per runway at a time; waiting departures have priority over new arrivals).
+7. **Lines up** at the nearest threshold, **takes off** and **climbs** until it disappears. Pays half the fee on takeoff.
+
+## Open questions
+
+- How many aircraft types for the first eras? (Suggestion: 3–5 per era to start.)
+- Seaplanes/flying boats (1930s): include them? They would need water on the map.
+- Helicopters: ever?

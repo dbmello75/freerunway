@@ -29,7 +29,8 @@
 Important legal rules:
 - **Never copy** anything from Sky Haven: name, art, models, sounds, text, identical UI or code. Only the idea/genre (game mechanics are not copyrightable).
 - Do not use names of existing games ("Airport Master", "Airport Manager", "Airport CEO", etc.).
-- Airlines and flight codes must be **made up** (no real brands).
+- Aircraft, manufacturers, airlines and flight codes in the official game must be **fictional** (inspired by real history, but no real brands, logos or liveries). Real names may only come from player-installed mods, never shipped in this repository (see `docs/design/names-and-mods.md`).
+- The game follows **real aviation history** (dates, technology, sizes), starting in 1919.
 - Third-party assets only with a compatible license (CC0, CC BY, CC BY-SA) and with recorded credit.
 
 ## Licenses and trademark
@@ -76,11 +77,11 @@ scripts/view/
   hud.gd               interface (bars, buttons, messages, help)
 data/aircraft.json     aircraft types
 tests/run_tests.gd     simulation tests
-docs/DESIGN.md         game design and roadmap
+docs/design/           game design, one file per topic (README.md is the index and roadmap)
 AGENTS.md              instructions for AI agents (this file)
 CLAUDE.md              just points to AGENTS.md
 ```
 
 ## Current state
 
-Phase 1 (prototype): the automated tests pass and the game starts without script errors (headless, Godot 4.7). The owner played it (2026-12-03): aircraft appear and land, building runways works, saving reports success. Not yet checked: loading a save, UI text layout. See `docs/DESIGN.md` for the game rules, known limitations and next phases.
+Phase 1 (prototype): the automated tests pass and the game starts without script errors (headless, Godot 4.7). The owner played it (2026-12-03): aircraft appear and land, building runways works, saving reports success. Not yet checked: loading a save, UI text layout. See `docs/design/README.md` for the game design, known limitations and next phases.
