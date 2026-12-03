@@ -2,6 +2,7 @@
 
 ## Decided
 
+- **Simple and fun above all.** The player learns by playing, without reading a manual. Focus on **management decisions**, not micromanagement. When in doubt, choose the simpler option.
 - **FreeRunway** is a 3D game about building and running **one airport** through the **history of commercial aviation**, from the first airmail flights in 1919 to the present day.
 - **Historically realistic as far as possible:** aircraft, technologies, airline growth and major events follow real history (dates, sizes, capacities, what each era needed).
 - **Names are fictional** in the official game, but close to the real thing; players who want real names can install a mod (see [names-and-mods.md](names-and-mods.md)).

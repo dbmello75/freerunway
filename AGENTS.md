@@ -39,6 +39,10 @@ Important legal rules:
 - **Name and logo:** "FreeRunway" is the owner's trademark, outside the GPL (`TRADEMARK.md`). Forks must use another name. The owner may want to sell/license the name in the future, so **always keep this notice** in the README and in TRADEMARK.md.
 - Art/sounds from contributors: prefer CC BY 4.0 or CC BY-SA 4.0.
 
+## Design principle
+
+**Simple and fun to play; learnable just by playing.** Focus on management decisions, not micromanagement: operational workers (drivers, baggage handlers) are implicit and appear only as daily operating costs. When in doubt, pick the simpler option. Full design in `docs/design/`.
+
 ## Technical decisions
 
 - **Engine:** Godot **4.3+**, language **GDScript** (not C#), **GL Compatibility** renderer (runs on more GPUs, including integrated ones).

@@ -8,6 +8,16 @@
   - **Automated tasks use labor.** Example: if the player sets fuel ordering to automatic, it uses part of the labor every day.
   - **Whatever labor is left goes to research** (the upgrade line, see [technology.md](technology.md)).
 - So the player chooses between **comfort** (automate more, research slower) and **progress** (do more by hand, research faster).
+- **More labor = hiring more staff.** Staff need a place to work: each staff building (e.g. office) has a **staff limit**. To hire more, the player must build more staff buildings.
+
+## Operational work is implicit
+
+The game is about **management**, not micromanagement. Day-to-day operational work is **implicit** and is **not** part of labor:
+
+- Example: a baggage truck parks at the aircraft to load bags. The driver and the people loading are **implied**; the player never hires or manages them one by one.
+- Mail, baggage and similar handling are not simulated in detail.
+- Their cost shows up as **daily operating costs**: each vehicle has a daily operating cost, each building has a daily operating cost (see [economy.md](economy.md)).
+- **Labor** (staff in staff buildings) is only for **automation and research**.
 
 ## Examples of tasks that can be manual or automated (ideas)
 
@@ -16,11 +26,10 @@
 | Fuel orders | Player orders fuel when stock is low | Ordered automatically, uses labor |
 | Runway/taxiway maintenance | Player schedules repairs | Repaired automatically, uses labor |
 | Stand assignment | Player assigns stands to flights | Assigned automatically, uses labor |
-| Mail sorting | — | Always uses labor? |
 
 ## Open questions
 
+- How many staff per building, and how much labor per staff member?
+
 - How is labor shown to the player (a number, a bar, a percentage)?
-- How does the player get more labor: hiring more staff (more salary)? Training? Buildings (e.g. offices)?
-- Do some tasks always need labor (e.g. handling mail and baggage), or is everything a manual/automated choice?
 - Does each automated task have a fixed labor cost, or does it grow with airport size?

@@ -14,7 +14,7 @@
 ## Ideas
 
 - Income: landing fees, mail payments, passenger fees, shops and parking, fuel sales.
-- Costs: construction, maintenance per tile/building, staff salaries, loans and interest.
+- Costs: construction; **daily operating cost** of each building and each vehicle (this already includes the implicit workers, see [staff-and-labor.md](staff-and-labor.md)); staff salaries; maybe loans and interest.
 - Prices adjusted by year (inflation), or a fixed "game dollar" for simplicity.
 
 ## Open questions
