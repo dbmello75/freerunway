@@ -5,6 +5,26 @@
 - The game **starts in 1919**, right after World War I, when regular commercial flights begin. Early on, **mail** is the main business; passengers come slowly.
 - The calendar moves forward and **eras change the game**: which aircraft exist, what they need, what is carried.
 - History is followed as faithfully as possible (dates, technology, aircraft sizes), with fictional names (see [names-and-mods.md](names-and-mods.md)).
+- New technologies are reached through an **upgrade line** (see [technology.md](technology.md)).
+
+## Two clocks: the day and the calendar
+
+The game has **two separate clocks**:
+
+1. **The day clock:** the game plays in **daily cycles** (00:00 → 24:00). Flights arrive and leave during the day. At 1x speed, 1 real second = 1 game minute, so one day lasts **24 real minutes** (less at 2x/4x).
+2. **The historical calendar:** each game day that passes moves history forward by a **fixed period**, chosen by the player when starting a new game:
+
+| Each game day = | Days to go from 1919 to 2026 (~107 years) | Real time at 1x (24 min/day) |
+|---|---|---|
+| 1 month | ~1,284 days | ~514 hours |
+| 3 months | ~428 days | ~171 hours |
+| 6 months | ~214 days | ~86 hours |
+| 2 years | ~54 days | ~21 hours |
+| 4 years | ~27 days | ~11 hours |
+
+(At 2x or 4x speed these times are halved or quartered.)
+
+So the player sees a normal day of airport life, and between one day and the next, history jumps forward.
 
 ## Historical eras (draft)
 
@@ -23,7 +43,10 @@ Dates are real history, used as reference for the game data.
 
 ## Open questions
 
-- **Game speed:** today 1 real second = 1 game minute, so one game year would take ~146 real hours. Years must pass much faster. Options: a separate calendar speed (e.g. 1 game day = a few real minutes and years "jump"), or a fixed number of real hours per era. How many hours of play for the whole history (1919 → today)?
+- Add a **1 year** option? (There is a big gap between 6 months and 2 years.)
+- Can the player change the calendar period during a game, or only when starting?
+- Does the calendar advance all at once at midnight, or little by little during the day? (Proposal: all at once at midnight, with a short "news of the period" summary: new aircraft, new technologies, events.)
+- With 2 or 4 years per day, a whole era can pass in a few days: is that OK, or should big events (e.g. a war) be stretched?
 - Should historical events (war, oil crisis, pandemic) be on by default, optional, or only some of them?
 - Can the player start in a later year (e.g. 1958, jet age)?
 - Does the game end at "today", or keep going with fictional future aircraft?

@@ -10,6 +10,7 @@ Each file has two parts: **Decided** (what we agreed on) and **Open questions** 
 | [vision.md](vision.md) | What the game is and what makes it different |
 | [core-loop.md](core-loop.md) | What the player does minute by minute |
 | [time-and-history.md](time-and-history.md) | Calendar, game speed, historical eras and events |
+| [technology.md](technology.md) | Upgrade line: unlocking technologies through history |
 | [aircraft.md](aircraft.md) | Aircraft types, eras, sizes and the flight cycle |
 | [airlines.md](airlines.md) | Airlines: how they appear, grow and fly to your airport |
 | [airport.md](airport.md) | What the player builds: runways, taxiways, stands, buildings |
@@ -23,7 +24,8 @@ Each file has two parts: **Decided** (what we agreed on) and **Open questions** 
 | Phase | Content |
 |---|---|
 | 1 ✅ | Grid, camera, building runway/taxiway/stand, landing and takeoff cycle, money, clock, save/load |
-| 2 | Calendar and eras: game starts in 1919, aircraft appear and retire by year, mail flights first |
+| 2 | Calendar and eras: game starts in 1919, the player chooses how much history passes per game day, aircraft appear and retire by year, mail flights first |
+| 2b | Upgrade line: technologies unlocked through history |
 | 3 | Terminal: buildings; passengers (agents) going check-in → security → gate → boarding |
 | 4 | Fictional airlines, contracts and flight schedule (times, frequency, delays and penalties) |
 | 5 | Ground traffic (taxiway reservation, no overlapping), ground vehicles, staff |
