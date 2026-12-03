@@ -1,0 +1,30 @@
+[
+	{
+		"id": "prop_small",
+		"name": "Bimotor a hélice",
+		"engine": "prop",
+		"length": 12.0,
+		"wingspan": 16.0,
+		"approach_speed": 26.0,
+		"taxi_speed": 6.0,
+		"takeoff_speed": 28.0,
+		"fee": 1500,
+		"boarding_time": 25.0,
+		"body_color": [0.93, 0.93, 0.95],
+		"tail_color": [0.85, 0.25, 0.2]
+	},
+	{
+		"id": "jet_regional",
+		"name": "Jato regional",
+		"engine": "jet",
+		"length": 18.0,
+		"wingspan": 17.0,
+		"approach_speed": 32.0,
+		"taxi_speed": 7.0,
+		"takeoff_speed": 36.0,
+		"fee": 3000,
+		"boarding_time": 35.0,
+		"body_color": [0.95, 0.95, 0.97],
+		"tail_color": [0.15, 0.35, 0.75]
+	}
+]
