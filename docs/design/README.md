@@ -13,6 +13,7 @@ Each file has two parts: **Decided** (what we agreed on) and **Open questions** 
 | [staff-and-labor.md](staff-and-labor.md) | Staff, labor, automation vs research |
 | [technology.md](technology.md) | Upgrade line: unlocking technologies through history |
 | [aircraft.md](aircraft.md) | Aircraft types, eras, sizes and the flight cycle |
+| [aircraft-list.md](aircraft-list.md) | Real aircraft used as reference, with sources |
 | [airlines.md](airlines.md) | Airlines: how they appear, grow and fly to your airport |
 | [airport.md](airport.md) | What the player builds: runways, taxiways, stands, buildings |
 | [passengers-and-cargo.md](passengers-and-cargo.md) | Mail, passengers and cargo |
@@ -33,6 +34,8 @@ Each file has two parts: **Decided** (what we agreed on) and **Open questions** 
 | 6 | Polish: UI, sounds, tutorial, translations, large-airport performance, Linux + Windows export, logo |
 
 The order of phases 2–5 can change as the design grows.
+
+**Backlog:** ideas for later are tracked as [GitHub issues with the `backlog` label](https://github.com/dbmello75/freerunway/issues?q=label%3Abacklog).
 
 ## Known limitations of the current prototype
 

@@ -37,8 +37,11 @@
 6. **Waits for the runway to be free** (one aircraft per runway at a time; waiting departures have priority over new arrivals).
 7. **Lines up** at the nearest threshold, **takes off** and **climbs** until it disappears. Pays half the fee on takeoff.
 
+## Not now (backlog)
+
+- Seaplanes / flying boats: postponed (need water on the map). See the GitHub backlog.
+
 ## Open questions
 
-- How many aircraft types for the first eras? (Suggestion: 3–5 per era to start.)
-- Seaplanes/flying boats (1930s): include them? They would need water on the map.
+- How many aircraft types for the first eras? (Suggestion: 3–5 per era to start.) The real reference list is in [aircraft-list.md](aircraft-list.md).
 - Helicopters: ever?
