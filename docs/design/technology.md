@@ -5,11 +5,12 @@
 - There is an **upgrade line**: the player has to do upgrades to get access to new technologies.
 - Technologies follow **real history**: each one belongs to the year it appeared in the real world (e.g. paved runways, runway lights, radio, control tower, instrument landing, jet bridges, security screening).
 - Technologies are **data** (a file in `data/`), like aircraft, so they can be changed and modded.
+- Upgrades cost **research time only, not money** (staff are already paid through salaries). Research is done with the airport's **labor** (see [staff-and-labor.md](staff-and-labor.md)): the more free labor, the faster the research.
 
 ## How it could work (proposal)
 
 1. When the calendar reaches the real-world year of a technology, it becomes **available**.
-2. The player **unlocks** it with an upgrade (paying money and/or waiting some time).
+2. The player **unlocks** it by researching it, which takes time and uses free labor.
 3. Some technologies **need others first** (e.g. instrument landing needs radio and runway lights).
 4. Some aircraft **need certain technologies** at the airport to come (e.g. big jets need long paved runways; night flights need runway lights).
 
@@ -36,6 +37,5 @@ Years are rough references; they will be checked against history before going in
 
 ## Open questions
 
-- What does an upgrade cost: money only, research time, or both?
 - Is there a separate "research" building, or are upgrades bought from a menu?
 - Can the player skip technologies, or is the line strictly in order?

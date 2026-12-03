@@ -10,6 +10,7 @@ Each file has two parts: **Decided** (what we agreed on) and **Open questions** 
 | [vision.md](vision.md) | What the game is and what makes it different |
 | [core-loop.md](core-loop.md) | What the player does minute by minute |
 | [time-and-history.md](time-and-history.md) | Calendar, game speed, historical eras and events |
+| [staff-and-labor.md](staff-and-labor.md) | Staff, labor, automation vs research |
 | [technology.md](technology.md) | Upgrade line: unlocking technologies through history |
 | [aircraft.md](aircraft.md) | Aircraft types, eras, sizes and the flight cycle |
 | [airlines.md](airlines.md) | Airlines: how they appear, grow and fly to your airport |
