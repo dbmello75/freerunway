@@ -1,5 +1,5 @@
 # CLAUDE.md
 
-As instruções deste projeto estão no AGENTS.md (padrão aberto, usado por qualquer IA).
+This project's instructions are in AGENTS.md (an open standard used by any AI tool).
 
 @AGENTS.md

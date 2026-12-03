@@ -1,77 +1,86 @@
-# AGENTS.md — instruções para agentes de IA neste projeto
+# AGENTS.md — instructions for AI agents in this project
 
-> Arquivo no padrão aberto [AGENTS.md](https://agents.md), lido automaticamente por Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Aider e outros.
-> Se você é uma pessoa contribuindo **sem** IA, leia o `CONTRIBUTING.md`; este arquivo também pode ser útil.
+> This file follows the open [AGENTS.md](https://agents.md) standard and is read automatically by Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Aider and others.
+> If you are a person contributing **without** AI, read `CONTRIBUTING.md`; this file may also be useful.
 
-## Quem é o dono e como trabalhar com ele
+## Project language: English only
 
-(Vale para sessões com o dono do projeto. Se estiver ajudando outro contribuidor, siga o idioma e o nível dele, mas mantenha todas as regras do projeto abaixo.)
+**Everything in this project must be written in English**: code, identifiers, comments, UI text, data files, tests, documentation, commit messages, pull requests and issues.
 
-- O dono do projeto (GitHub: dbmello75) **não sabe programar** (conhece um pouco de Python). **O agente de IA escreve o código**; o dono testa e diz o que está certo ou errado.
-- **Fale com ele em português**, com linguagem simples, sem jargão desnecessário.
-- Ele usa **Zorin OS 18** (baseado em Ubuntu). Godot instalado via Flatpak ou pela loja (comando pode ser `godot`, `godot4` ou `flatpak run org.godotengine.Godot`; verifique antes de usar).
-- O agente normalmente **não vê a tela do jogo**. Rode o jogo/testes pelo terminal e leia os erros; para a parte visual, peça para ele olhar e descrever (ou mandar print).
-- Antes de mudanças grandes, explique em poucas linhas o plano. Depois, diga o que mudou e **o que ele deve testar**.
-- Faça commits pequenos e com mensagens claras (em inglês). Só faça push quando ele pedir ou concordar.
+- This applies **even when the request is given in Portuguese, Spanish or any other language**: translate the content into English before writing it into the project.
+- The only exception is the conversation itself: talk to each person in their own language (see below).
+- Translations of the game (e.g. Portuguese) will come later through Godot's translation system (`tr()`), never as hardcoded text.
+- Existing non-English text (comments, UI strings, docs) should be translated to English when you touch it.
 
-## O que é o projeto
+## Who the owner is and how to work with him
 
-**FreeRunway**: jogo open source de construir e administrar aeroporto em **3D**, inspirado no *Sky Haven Tycoon* (jogo da Real Welders que foi abandonado e cheio de bugs). Feito como hobby, mas com intenção de comunidade.
+(This applies to sessions with the project owner. When helping another contributor, follow their language and level, but keep all the project rules below.)
 
-Regras legais importantes:
-- **Nunca copiar** nada do Sky Haven: nome, arte, modelos, sons, textos, interface idêntica ou código. Só a ideia/gênero (mecânicas não têm direito autoral).
-- Não usar nomes de jogos existentes ("Airport Master", "Airport Manager", "Airport CEO" etc.).
-- Companhias aéreas e códigos de voo devem ser **inventados** (não usar marcas reais).
-- Assets de terceiros só com licença compatível (CC0, CC BY, CC BY-SA) e com crédito registrado.
+- The project owner (GitHub: dbmello75) **does not know how to program** (he knows a little Python). **The AI agent writes the code**; the owner tests it and says what is right or wrong.
+- **Talk to him in Portuguese**, in plain language, without unnecessary jargon. (The project files are still written in English.)
+- He uses **Zorin OS 18** (based on Ubuntu). Godot is installed via Flatpak or the software store (the command may be `godot`, `godot4` or `flatpak run org.godotengine.Godot`; check before using it).
+- The agent usually **cannot see the game screen**. Run the game/tests from the terminal and read the errors; for visual things, ask him to look and describe it (or send a screenshot).
+- Before big changes, explain the plan in a few lines. Afterwards, say what changed and **what he should test**.
+- Make small commits with clear messages (in English). Only push when he asks or agrees.
 
-## Licenças e marca
+## What the project is
 
-- **Código:** GPL-3.0 (`LICENSE`). Quem contribui mantém o copyright do que escreveu (sem CLA, por decisão do dono).
-- **Nome e logo:** "FreeRunway" é marca do dono, fora da GPL (`TRADEMARK.md`). Forks precisam usar outro nome. O dono pode querer vender/licenciar o nome no futuro, então **preserve sempre esse aviso** no README e no TRADEMARK.md.
-- Arte/sons de contribuidores: preferir CC BY 4.0 ou CC BY-SA 4.0.
+**FreeRunway**: an open source **3D** airport building and management game, inspired by *Sky Haven Tycoon* (a Real Welders game that was abandoned and full of bugs). Made as a hobby, but meant to have a community.
 
-## Decisões técnicas
+Important legal rules:
+- **Never copy** anything from Sky Haven: name, art, models, sounds, text, identical UI or code. Only the idea/genre (game mechanics are not copyrightable).
+- Do not use names of existing games ("Airport Master", "Airport Manager", "Airport CEO", etc.).
+- Airlines and flight codes must be **made up** (no real brands).
+- Third-party assets only with a compatible license (CC0, CC BY, CC BY-SA) and with recorded credit.
 
-- **Engine:** Godot **4.3+**, linguagem **GDScript** (não C#), renderer **GL Compatibility** (roda em mais placas, inclusive integradas).
-- **Plataformas:** Linux primeiro; **precisa continuar portável para Windows** (exportar do Linux com os export templates). Não usar nada específico de sistema operacional; caminhos sempre `res://` e `user://`.
-- **Visual:** 3D com câmera livre (girar, zoom, inclinar), formas simples por enquanto (modelos gerados por código). Arte de verdade vem depois.
+## Licenses and trademark
 
-## Arquitetura (regras que não devem ser quebradas)
+- **Code:** GPL-3.0 (`LICENSE`). Contributors keep the copyright of what they write (no CLA, by the owner's decision).
+- **Name and logo:** "FreeRunway" is the owner's trademark, outside the GPL (`TRADEMARK.md`). Forks must use another name. The owner may want to sell/license the name in the future, so **always keep this notice** in the README and in TRADEMARK.md.
+- Art/sounds from contributors: prefer CC BY 4.0 or CC BY-SA 4.0.
 
-O Sky Haven morreu porque a arquitetura tornava qualquer mudança difícil e gerava bugs. Por isso:
+## Technical decisions
 
-1. **Simulação separada dos gráficos.** `scripts/sim/` é lógica pura (`RefCounted`, sem nós, sem render). `scripts/view/` só desenha o que a simulação diz. A view nunca muda o estado da simulação diretamente — chama métodos da `Simulation`.
-2. **Salvar/carregar desde o início.** Todo estado novo da simulação entra em `Simulation.to_dict()` / `load_dict()`. Aumente `SAVE_VERSION` quando o formato mudar e mantenha compatibilidade com saves antigos quando possível.
-3. **Conteúdo em dados.** Tipos de avião em `data/aircraft.json`; novos prédios, companhias etc. também em `data/`.
-4. **Testes automáticos** em `tests/run_tests.gd` para toda lógica nova. Rodar com:
+- **Engine:** Godot **4.3+**, language **GDScript** (not C#), **GL Compatibility** renderer (runs on more GPUs, including integrated ones).
+- **Platforms:** Linux first; **must stay portable to Windows** (export from Linux with the export templates). Do not use anything OS-specific; always use `res://` and `user://` paths.
+- **Visuals:** 3D with a free camera (rotate, zoom, tilt), simple shapes for now (models generated by code). Real art comes later.
+
+## Architecture (rules that must not be broken)
+
+Sky Haven died because its architecture made every change hard and caused bugs. Therefore:
+
+1. **Simulation separated from graphics.** `scripts/sim/` is pure logic (`RefCounted`, no nodes, no rendering). `scripts/view/` only draws what the simulation says. The view never changes simulation state directly — it calls `Simulation` methods.
+2. **Save/load from the start.** All new simulation state goes into `Simulation.to_dict()` / `load_dict()`. Bump `SAVE_VERSION` when the format changes and keep compatibility with old saves when possible.
+3. **Content as data.** Aircraft types in `data/aircraft.json`; new buildings, airlines etc. also go in `data/`.
+4. **Automated tests** in `tests/run_tests.gd` for all new logic. Run with:
    `godot --headless --path . -s res://tests/run_tests.gd`
-   (na primeira vez, importar o projeto: `godot --headless --path . --import` ou abrir no editor, para registrar os `class_name`).
-5. GDScript com tipos estáticos onde der, indentação com **tabs**. Identificadores em inglês; comentários podem ser em português.
-6. Textos da interface hoje estão em português direto no código; no futuro migrar para traduções do Godot (`tr()`), com inglês e português.
+   (the first time, import the project: `godot --headless --path . --import`, or open it in the editor, so the `class_name`s are registered).
+5. GDScript with static types where practical, **tab** indentation. Identifiers, comments and strings in English (see "Project language").
+6. UI text is currently hardcoded in Portuguese in the code; it must be translated to English and, later, moved to Godot translations (`tr()`), with English as the base language and Portuguese as a translation.
 
-## Estrutura
+## Structure
 
 ```
-project.godot          configuração (nome, renderer, cena principal)
-main.tscn              cena principal (só um Node3D com scripts/main.gd)
-scripts/main.gd        liga simulação, mundo, câmera, aviões e HUD; entrada do jogador
+project.godot          configuration (name, renderer, main scene)
+main.tscn              main scene (just a Node3D with scripts/main.gd)
+scripts/main.gd        wires simulation, world, camera, aircraft and HUD; player input
 scripts/sim/
-  airport_grid.gd      grade do terreno (Vector2i -> tipo), detecção de pistas
-  pathfinder.gd        caminhos de taxi (BFS) com regras de pista/estacionamento
-  aircraft.gd          dados de um avião e sua máquina de estados
-  simulation.gd        dinheiro, relógio, construção, chegadas/partidas, save/load
+  airport_grid.gd      terrain grid (Vector2i -> type), runway detection
+  pathfinder.gd        taxi paths (BFS) with runway/stand rules
+  aircraft.gd          aircraft data and its state machine
+  simulation.gd        money, clock, building, arrivals/departures, save/load
 scripts/view/
-  world_view.gd        desenha terreno, pista, taxiway, estacionamento, prévia de construção
-  aircraft_view.gd     modelo 3D simples do avião (lê posição do Aircraft)
-  camera_rig.gd        câmera livre
-  hud.gd               interface (barras, botões, mensagens, ajuda)
-data/aircraft.json     tipos de avião
-tests/run_tests.gd     testes da simulação
-docs/DESIGN.md         design do jogo e roteiro
-AGENTS.md              instruções para agentes de IA (este arquivo)
-CLAUDE.md              só aponta para o AGENTS.md
+  world_view.gd        draws terrain, runway, taxiway, stands, build preview
+  aircraft_view.gd     simple 3D aircraft model (reads position from Aircraft)
+  camera_rig.gd        free camera
+  hud.gd               interface (bars, buttons, messages, help)
+data/aircraft.json     aircraft types
+tests/run_tests.gd     simulation tests
+docs/DESIGN.md         game design and roadmap
+AGENTS.md              instructions for AI agents (this file)
+CLAUDE.md              just points to AGENTS.md
 ```
 
-## Estado atual
+## Current state
 
-Fase 1 (protótipo) escrita, mas **ainda não foi testada no Godot** — o primeiro passo é abrir o projeto, rodar os testes e o jogo, e corrigir o que aparecer. Veja `docs/DESIGN.md` para regras do jogo, limitações conhecidas e próximas fases.
+Phase 1 (prototype) is written but **has not been tested in Godot yet** — the first step is to open the project, run the tests and the game, and fix whatever shows up. See `docs/DESIGN.md` for the game rules, known limitations and next phases.
