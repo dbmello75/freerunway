@@ -11,20 +11,31 @@
 
 The game has **two separate clocks**:
 
-1. **The day clock:** the game plays in **daily cycles** (00:00 → 24:00). Flights arrive and leave during the day. At 1x speed, 1 real second = 1 game minute, so one day lasts **24 real minutes** (less at 2x/4x).
-2. **The historical calendar:** each game day that passes moves history forward by a **fixed period**, chosen by the player when starting a new game:
+1. **The day clock:** the game plays in **daily cycles** (00:00 → 24:00). Flights arrive and leave during the day. How fast a day passes at 1x is **not decided yet**: it will be tuned by playing (examples: 1 game hour = 1 real second, or 15 game minutes = 1 real second). The prototype today uses 1 game minute = 1 real second, which is too slow.
+2. **The historical calendar:** each game day that passes moves history forward by a **fixed period**, chosen by the player when starting a new game: 1 month, 3 months, 6 months, 2 years or 4 years.
 
-| Each game day = | Days to go from 1919 to 2026 (~107 years) | Real time at 1x (24 min/day) |
-|---|---|---|
-| 1 month | ~1,284 days | ~514 hours |
-| 3 months | ~428 days | ~171 hours |
-| 6 months | ~214 days | ~86 hours |
-| 2 years | ~54 days | ~21 hours |
-| 4 years | ~27 days | ~11 hours |
+**Target:** going from 1919 to today should take somewhere between **~10 and ~200 hours** of play, depending on the player's choice. The game must feel **dynamic**, never slow.
 
-(At 2x or 4x speed these times are halved or quartered.)
+Examples (1919 → 2026, ~107 years, at 1x):
+
+| Each game day = | Days | If 1 day = 96 s (15 game min/s) | If 1 day = 24 s (1 game hour/s) |
+|---|---|---|---|
+| 1 month | ~1,284 | ~34 h | ~8.6 h |
+| 3 months | ~428 | ~11 h | ~2.9 h |
+| 6 months | ~214 | ~5.7 h | ~1.4 h |
+| 2 years | ~54 | ~1.4 h | ~22 min |
+| 4 years | ~27 | ~43 min | ~11 min |
+
+These numbers only count watching time at 1x; players also pause and build, so real play time is longer. Final values will come from playtesting.
 
 So the player sees a normal day of airport life, and between one day and the next, history jumps forward.
+
+## Time of day matters
+
+- Flights follow a **realistic daily pattern**: more flights in the morning (and later also in the evening peak), fewer at midday, none or few at night.
+- **Night flights are locked at the start.** Around 1920 there was no night flying, so the airport only operates in daylight (**operating hours**, e.g. sunrise to sunset).
+- Night operations are **unlocked** through the upgrade line (rotating beacon, runway lights, radio; see [technology.md](technology.md)), as happened historically.
+- Visual day/night cycle (sky, lights) goes together with this.
 
 ## Historical eras (draft)
 

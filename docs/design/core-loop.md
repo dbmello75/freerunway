@@ -10,6 +10,10 @@ The basic cycle the player repeats:
 4. **Time moves forward**: new aircraft and needs appear with the years.
 5. **Expand and modernize** the airport to receive the new aircraft → back to 1.
 
+## Daily rhythm
+
+- Flights come in a daily pattern (busier mornings, quiet nights). Early on, the airport only works in daylight; night flights are unlocked later (see [time-and-history.md](time-and-history.md)).
+
 ## Current state (phase 1)
 
 - Build runway, taxiway and stand by click and drag.

@@ -21,7 +21,7 @@
 | Mail shed | 1919 (start) | Handling airmail |
 | Windsock and signal flags | 1919 (start) | Basic operations |
 | Paved runway | 1920s–1930s | Heavier aircraft, operations in rain |
-| Rotating beacon and runway lights | 1920s–1930s | Night flights |
+| Rotating beacon and runway lights | 1920s–1930s | Night flights (unlocks operating hours beyond daylight) |
 | Radio | 1930s | Contact with aircraft, more flights |
 | Passenger terminal | 1920s–1930s | Passenger flights |
 | Control tower | 1930s | Several aircraft at once, more traffic |
