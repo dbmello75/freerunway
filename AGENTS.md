@@ -83,4 +83,4 @@ CLAUDE.md              just points to AGENTS.md
 
 ## Current state
 
-Phase 1 (prototype): the automated tests pass and the game starts without script errors (headless, Godot 4.7). It **has not been checked visually yet** — the owner needs to play it and report what looks wrong. See `docs/DESIGN.md` for the game rules, known limitations and next phases.
+Phase 1 (prototype): the automated tests pass and the game starts without script errors (headless, Godot 4.7). The owner played it (2026-12-03): aircraft appear and land, building runways works, saving reports success. Not yet checked: loading a save, UI text layout. See `docs/DESIGN.md` for the game rules, known limitations and next phases.
