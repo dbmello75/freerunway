@@ -12,7 +12,7 @@
 The game has **two separate clocks**:
 
 1. **The day clock:** the game plays in **daily cycles** (00:00 → 24:00). Flights arrive and leave during the day. How fast a day passes at 1x is **not decided yet**: it will be tuned by playing (examples: 1 game hour = 1 real second, or 15 game minutes = 1 real second). The prototype today uses 1 game minute = 1 real second, which is too slow.
-2. **The historical calendar:** each game day that passes moves history forward by a **fixed period**, chosen by the player when starting a new game: 1 month, 3 months, 6 months, 2 years or 4 years. **The period is fixed for the whole game**: it cannot be changed after the game starts.
+2. **The historical calendar:** each game day that passes moves history forward by a **fixed period**, chosen by the player when starting a new game: 1 month, 3 months, 6 months, 1 year, 2 years or 4 years. **The period is fixed for the whole game**: it cannot be changed after the game starts.
 
 **Target:** going from 1919 to today should take somewhere between **~10 and ~200 hours** of play, depending on the player's choice. The game must feel **dynamic**, never slow.
 
@@ -23,6 +23,7 @@ Examples (1919 → 2026, ~107 years, at 1x):
 | 1 month | ~1,284 | ~34 h | ~8.6 h |
 | 3 months | ~428 | ~11 h | ~2.9 h |
 | 6 months | ~214 | ~5.7 h | ~1.4 h |
+| 1 year | ~107 | ~2.9 h | ~43 min |
 | 2 years | ~54 | ~1.4 h | ~22 min |
 | 4 years | ~27 | ~43 min | ~11 min |
 
@@ -37,9 +38,9 @@ So the player sees a normal day of airport life, and between one day and the nex
 - Night operations are **unlocked** through the upgrade line (rotating beacon, runway lights, radio; see [technology.md](technology.md)), as happened historically.
 - Visual day/night cycle (sky, lights) goes together with this.
 
-## Historical eras (draft)
+## Historical eras (reference only)
 
-Dates are real history, used as reference for the game data.
+The game has **no era system**: each aircraft and technology simply appears on its **real historical date**. The table below is only a reference to help us build the data and explain the history.
 
 | Era | Years | What happens in real history | What it means in the game |
 |---|---|---|---|
@@ -54,7 +55,6 @@ Dates are real history, used as reference for the game data.
 
 ## Open questions
 
-- Add a **1 year** option? (There is a big gap between 6 months and 2 years.)
 - Does the calendar advance all at once at midnight, or little by little during the day? (Proposal: all at once at midnight, with a short "news of the period" summary: new aircraft, new technologies, events.)
 - With 2 or 4 years per day, a whole era can pass in a few days: is that OK, or should big events (e.g. a war) be stretched?
 - Should historical events (war, oil crisis, pandemic) be on by default, optional, or only some of them?

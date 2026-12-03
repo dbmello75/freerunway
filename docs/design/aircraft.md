@@ -4,7 +4,9 @@
 
 - Aircraft types are **data** (`data/aircraft.json`), so new ones and mods don't need code changes.
 - Each type is based on a real aircraft of its era (year, size, capacity, speed, runway need), with a **fictional name** (see [names-and-mods.md](names-and-mods.md)).
-- Each type has an **entry year** (when it starts flying) and a **retirement year** (when it stops showing up).
+- Each type has an **entry date** (when it was really introduced) and a **retirement date** (when it stops showing up). No separate "eras": dates come from real history.
+- Each type lists the **technologies the airport needs** to receive it (e.g. paved runway, minimum runway length, a fuel type). These requirements are defined together with the upgrade line ([technology.md](technology.md)).
+- **Fuel is kept simple** for now (e.g. jets need the "jet fuel" technology, nothing more). A more detailed fuel system may be considered later, only if it makes the game more fun.
 
 ## Data per aircraft type (current and planned)
 
@@ -16,7 +18,8 @@
 | `approach_speed`, `taxi_speed`, `takeoff_speed` | exists | Speeds in m/s |
 | `fee`, `boarding_time` | exists | Payment and time at the stand |
 | `body_color`, `tail_color` | exists | Placeholder visuals |
-| `year_from`, `year_to` | planned | Years when the type is in service |
+| `year_from`, `year_to` | planned | Real dates when the type is in service |
+| `requires` | planned | Technologies the airport needs for this type |
 | `min_runway_length` | planned | Shortest runway it can use |
 | `runway_surface` | planned | Grass is OK, or needs paved runway |
 | `mail_capacity`, `passengers`, `cargo` | planned | What it carries |
