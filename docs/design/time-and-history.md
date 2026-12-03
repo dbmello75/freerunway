@@ -31,6 +31,8 @@ These numbers only count watching time at 1x; players also pause and build, so r
 
 So the player sees a normal day of airport life, and between one day and the next, history jumps forward.
 
+- The date changes **all at once at midnight**: the whole day happens on one date. A short **news of the period** summary is shown at midnight (new aircraft, new technologies to research, historical events).
+
 ## Time of day matters
 
 - Flights follow a **realistic daily pattern**: more flights in the morning (and later also in the evening peak), fewer at midday, none or few at night.
@@ -55,7 +57,6 @@ The game has **no era system**: each aircraft and technology simply appears on i
 
 ## Open questions
 
-- Does the calendar advance all at once at midnight, or little by little during the day? (Proposal: all at once at midnight, with a short "news of the period" summary: new aircraft, new technologies, events.)
 - With 2 or 4 years per day, a whole era can pass in a few days: is that OK, or should big events (e.g. a war) be stretched?
 - Should historical events (war, oil crisis, pandemic) be on by default, optional, or only some of them?
 - Can the player start in a later year (e.g. 1958, jet age)?
