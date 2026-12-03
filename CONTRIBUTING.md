@@ -10,6 +10,10 @@ Thanks for your interest! Contributions of any size are welcome: code, bug repor
 4. Run the tests: `godot --headless -s res://tests/run_tests.gd`
 5. Open a pull request explaining what changed and how to test it.
 
+## Using AI assistants
+
+AI-assisted contributions are welcome. The project rules for AI coding agents are in [AGENTS.md](AGENTS.md), which most tools (Claude Code, Codex, Cursor, Copilot, Gemini CLI, Aider...) read automatically. You are still responsible for reviewing and testing what you submit.
+
 ## Code guidelines
 
 - **Simulation and graphics stay separate.** Game logic lives in `scripts/sim/` and must not depend on nodes or rendering. Anything drawn on screen lives in `scripts/view/`.
