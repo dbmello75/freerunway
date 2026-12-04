@@ -13,19 +13,20 @@
 | Field | Status | Meaning |
 |---|---|---|
 | `id`, `name` | exists | Identifier and displayed name |
+| `manufacturer` | exists | Fictional manufacturer |
 | `engine` | exists | `prop` or `jet` (later: `turboprop`) |
 | `length`, `wingspan` | exists | Size in meters (affects stands) |
 | `approach_speed`, `taxi_speed`, `takeoff_speed` | exists | Speeds in m/s |
 | `fee`, `boarding_time` | exists | Payment and time at the stand |
 | `body_color`, `tail_color` | exists | Placeholder visuals |
-| `year_from`, `year_to` | planned | Real dates when the type is in service |
+| `year_from`, `year_to` | exists | Years in service, both inclusive (`year_to` 0 = no end date yet). Arrivals only use types in service |
 | `requires` | planned | Technologies the airport needs for this type |
 | `min_runway_length` | planned | Shortest runway it can use |
 | `runway_surface` | planned | Grass is OK, or needs paved runway |
-| `packages`, `passengers` | planned | What it carries (mail/parcels/freight in packages of ~0.2 m³) |
+| `packages`, `passengers` | exists (not used yet) | What it carries (mail/parcels/freight in packages of ~0.2 m³) |
 | `size_class` | planned | Which stands fit it (small / medium / large / very large) |
 | `noise` | planned | For neighbours/complaints later |
-| `based_on` | planned | Real aircraft it represents (for documentation and mods) |
+| `based_on` | exists | Real aircraft it represents (for documentation and mods) |
 
 ## Flight cycle (current, phase 1)
 

@@ -4,15 +4,31 @@ extends SceneTree
 ##   godot --headless -s res://tests/run_tests.gd
 
 var failures := 0
+var checks := 0
 
 
 func _init() -> void:
-	_test_runway_detection()
-	_test_full_flight_cycle()
-	_test_save_load()
-	_test_busy_cells_cannot_be_demolished()
+	var tests: Array[Callable] = [
+		_test_runway_detection,
+		_test_full_flight_cycle,
+		_test_save_load,
+		_test_busy_cells_cannot_be_demolished,
+		_test_calendar,
+		_test_aircraft_by_year,
+		_test_midnight_news,
+		_test_night_closed,
+		_test_calendar_save_load,
+		_test_real_data_files,
+	]
+	for test in tests:
+		# A script error stops a test early; a test that checked nothing counts as a failure.
+		var before := checks
+		test.call()
+		if checks == before:
+			print("  FAIL - %s ran no checks (script error?)" % test.get_method())
+			failures += 1
 	if failures == 0:
-		print("ALL TESTS PASSED")
+		print("ALL TESTS PASSED (%d checks)" % checks)
 		quit(0)
 	else:
 		print("FAILURES: %d" % failures)
@@ -20,6 +36,7 @@ func _init() -> void:
 
 
 func _check(cond: bool, what: String) -> void:
+	checks += 1
 	if cond:
 		print("  ok   - " + what)
 	else:
@@ -97,3 +114,100 @@ func _test_busy_cells_cannot_be_demolished() -> void:
 	_check(sim.aircraft.size() == 1, "one aircraft arriving")
 	sim.apply_build([Vector2i(12, 14)], AirportGrid.EMPTY)
 	_check(grid.get_type(Vector2i(12, 14)) == AirportGrid.STAND, "reserved stand was not demolished")
+
+
+func _dated_types() -> Array:
+	var old: Dictionary = _types()[0].duplicate()
+	old.id = "old"
+	old.name = "Old"
+	old.year_from = 1918
+	old.year_to = 1927
+	var new: Dictionary = _types()[0].duplicate()
+	new.id = "new"
+	new.name = "New"
+	new.year_from = 1925
+	new.year_to = 0
+	return [old, new]
+
+
+func _eras() -> Array:
+	return [{"id": "a", "name": "Era A", "year": 1919}, {"id": "b", "name": "Era B", "year": 1926}]
+
+
+func _test_calendar() -> void:
+	print("Calendar")
+	var c := GameCalendar.new()
+	c.setup(1919, 3)
+	_check(c.date_text() == "Jan 1919", "starts in January 1919")
+	c.advance()
+	_check(c.date_text() == "Apr 1919", "3 months per day: April after one day")
+	for i in 3:
+		c.advance()
+	_check(c.date_text() == "Jan 1920", "year rolls over")
+	c.setup(1900, 5)
+	_check(c.year() == 1919 and c.months_per_day == 1, "no start before 1919, invalid period falls back to 1 month")
+
+
+func _test_aircraft_by_year() -> void:
+	print("Aircraft by year")
+	var sim := Simulation.new(AirportGrid.new(30, 30), _dated_types(), 1)
+	_check(sim.available_types(1920).size() == 1, "1920: only the old type")
+	_check(sim.available_types(1926).size() == 2, "1926: both types")
+	_check(sim.available_types(1928).size() == 1 and sim.available_types(1928)[0].id == "new", "1928: old type retired")
+
+
+func _test_midnight_news() -> void:
+	print("Midnight news")
+	var sim := Simulation.new(AirportGrid.new(30, 30), _dated_types(), 1, _eras())
+	sim.start_new_game(1924, 12)
+	var got: Array = []
+	sim.news.connect(func(date_text: String, lines: Array) -> void: got.append([date_text, lines]))
+	sim.minutes = 23.0 * 60.0 + 59.0
+	sim.tick(1.0)
+	_check(sim.day == 2, "a new day started at midnight")
+	_check(sim.calendar.date_text() == "Jan 1925", "calendar moved forward one year")
+	_check(got.size() == 1 and str(got[0][1]).contains("New"), "news announces the new aircraft")
+	var lines := sim.news_between(1925, 1928)
+	_check(lines.has("A new chapter begins: Era B."), "news announces the new era")
+	_check(lines.has("Retired: Old."), "news announces the retired aircraft")
+
+
+func _test_night_closed() -> void:
+	print("No arrivals at night")
+	var grid := AirportGrid.new(30, 30)
+	var sim := Simulation.new(grid, _types(), 5)
+	_small_airport(grid)
+	sim.minutes = 22.0 * 60.0
+	sim.spawn_timer = 0.0
+	sim.tick(0.05)
+	_check(not sim.is_open(), "airport is closed at 22:00")
+	_check(sim.aircraft.is_empty(), "no aircraft arrives at night")
+
+
+func _test_calendar_save_load() -> void:
+	print("Calendar save and load")
+	var sim := Simulation.new(AirportGrid.new(30, 30), _types(), 3)
+	sim.start_new_game(1933, 6)
+	sim.calendar.advance()
+	var json := JSON.stringify(sim.to_dict())
+	var sim2 := Simulation.new(AirportGrid.new(30, 30), _types(), 3)
+	sim2.load_dict(JSON.parse_string(json))
+	_check(sim2.calendar.date_text() == "Jul 1933", "date restored")
+	_check(sim2.calendar.months_per_day == 6, "period per day restored")
+	var old_save := sim.to_dict()
+	old_save.erase("calendar")
+	old_save.version = 1
+	sim2.load_dict(old_save)
+	_check(sim2.calendar.date_text() == "Jan 1919", "old save without calendar loads in 1919")
+
+
+func _test_real_data_files() -> void:
+	print("Data files")
+	var types: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/aircraft.json"))
+	var eras: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/eras.json"))
+	_check(typeof(types) == TYPE_ARRAY and types.size() > 0, "aircraft.json is a list")
+	_check(typeof(eras) == TYPE_ARRAY and eras.size() > 0, "eras.json is a list")
+	var sim := Simulation.new(AirportGrid.new(30, 30), types, 1, eras)
+	for e in eras:
+		if bool(e.get("start_option", false)):
+			_check(sim.available_types(int(e.year)).size() > 0, "aircraft exist when starting in %d" % int(e.year))

@@ -11,7 +11,7 @@
 
 The game has **two separate clocks**:
 
-1. **The day clock:** the game plays in **daily cycles** (00:00 → 24:00). Flights arrive and leave during the day. How fast a day passes at 1x is **not decided yet**: it will be tuned by playing (examples: 1 game hour = 1 real second, or 15 game minutes = 1 real second). The prototype today uses 1 game minute = 1 real second, which is too slow.
+1. **The day clock:** the game plays in **daily cycles** (00:00 → 24:00). Flights arrive and leave during the day. How fast a day passes at 1x is **not decided yet**: it will be tuned by playing (examples: 1 game hour = 1 real second, or 15 game minutes = 1 real second). The game currently uses **15 game minutes = 1 real second** (`Simulation.GAME_MINUTES_PER_SECOND`, a 96-second day at 1x).
 2. **The historical calendar:** each game day that passes moves history forward by a **fixed period**, chosen by the player when starting a new game: 1 month, 3 months, 6 months, 1 year, 2 years or 4 years. **The period is fixed for the whole game**: it cannot be changed after the game starts.
 
 **Target:** going from 1919 to today should take somewhere between **~10 and ~200 hours** of play, depending on the player's choice. The game must feel **dynamic**, never slow.
@@ -48,11 +48,12 @@ So the player sees a normal day of airport life, and between one day and the nex
 | Modern era | 1990 | Large airport with security |
 
 - When starting in a later era, the player gets the airport and technologies that fit that year (everything before it already researched).
+- Eras live in `data/eras.json`. **For now only 1919 and 1933 are offered as start options** (`start_option`), because the aircraft data only goes up to 1936. More start options are turned on as aircraft are added. All starts use the same starter airport for now.
 
 ## Time of day matters
 
 - Flights follow a **realistic daily pattern**: more flights in the morning (and later also in the evening peak), fewer at midday, none or few at night.
-- **Night flights are locked at the start.** Around 1920 there was no night flying, so the airport only operates in daylight (**operating hours**, e.g. sunrise to sunset).
+- **Night flights are locked at the start.** Around 1920 there was no night flying, so the airport only operates in daylight (**operating hours**). Implemented: new arrivals only come between **06:00 and 20:00**; aircraft already at the airport still finish their visit.
 - Night operations are **unlocked** through the upgrade line (rotating beacon, runway lights, radio; see [technology.md](technology.md)), as happened historically.
 - Visual day/night cycle (sky, lights) goes together with this.
 

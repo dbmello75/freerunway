@@ -1,0 +1,10 @@
+[
+	{"id": "airmail", "name": "Airmail pioneers", "year": 1919, "start_option": true},
+	{"id": "early_airliners", "name": "Early airliners", "year": 1926, "start_option": false},
+	{"id": "propliners", "name": "Golden age of propliners", "year": 1933, "start_option": true},
+	{"id": "war", "name": "World War II", "year": 1939, "start_option": false},
+	{"id": "postwar", "name": "Post-war boom", "year": 1946, "start_option": false},
+	{"id": "jet", "name": "Jet age", "year": 1958, "start_option": false},
+	{"id": "widebody", "name": "Wide-body era", "year": 1970, "start_option": false},
+	{"id": "modern", "name": "Modern era", "year": 1990, "start_option": false}
+]

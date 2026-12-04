@@ -64,7 +64,7 @@ Names were searched online (December 2026) to avoid **active aviation companies*
 | Lockheed Electra | Redwood RW-10 Spark | — | 10 |
 | Douglas DC-3 | Seabright SB-21 | — | 21 |
 
-Mail packages use the unit defined in [passengers-and-cargo.md](passengers-and-cargo.md) (1 package ≈ 0.2 m³, about 50 kg of mail), roughly estimated from the real mail loads: JN-4H ~65 kg, DH-4B ~180–225 kg, Breguet 14 ~175 kg (estimate), Boeing 40A ~540 kg, Boeing 247 ~180 kg. "—" means not estimated yet: passenger aircraft also carry some packages, to be estimated.
+Mail packages use the unit defined in [passengers-and-cargo.md](passengers-and-cargo.md) (1 package ≈ 0.2 m³, about 50 kg of mail), roughly estimated from the real mail loads: JN-4H ~65 kg, DH-4B ~180–225 kg, Breguet 14 ~175 kg (estimate), Boeing 40A ~540 kg, Boeing 247 ~180 kg. Packages on passenger aircraft are **rough game estimates** (a few packages each, see `data/aircraft.json`); they will be tuned by playing.
 
 ## What this means for the game
 

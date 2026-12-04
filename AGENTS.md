@@ -73,13 +73,15 @@ scripts/sim/
   airport_grid.gd      terrain grid (Vector2i -> type), runway detection
   pathfinder.gd        taxi paths (BFS) with runway/stand rules
   aircraft.gd          aircraft data and its state machine
-  simulation.gd        money, clock, building, arrivals/departures, save/load
+  simulation.gd        money, clock, calendar/news, building, arrivals/departures, save/load
+  game_calendar.gd     historical calendar (start year, months per game day)
 scripts/view/
   world_view.gd        draws terrain, runway, taxiway, stands, build preview
   aircraft_view.gd     simple 3D aircraft model (reads position from Aircraft)
   camera_rig.gd        free camera
-  hud.gd               interface (bars, buttons, messages, help)
-data/aircraft.json     aircraft types
+  hud.gd               interface (bars, buttons, messages, help, new game window, news)
+data/aircraft.json     aircraft types (fictional names, years in service)
+data/eras.json         historical eras (chapters and start options)
 tests/run_tests.gd     simulation tests
 docs/design/           game design, one file per topic (README.md is the index and roadmap)
 AGENTS.md              instructions for AI agents (this file)
@@ -88,4 +90,4 @@ CLAUDE.md              just points to AGENTS.md
 
 ## Current state
 
-Phase 1 (prototype): the automated tests pass and the game starts without script errors (headless, Godot 4.7). The owner played it (2026-12-03): aircraft appear and land, building runways works, saving reports success. Not yet checked: loading a save, UI text layout. See `docs/design/README.md` for the game design, known limitations and next phases.
+Phase 1 (prototype): the automated tests pass and the game starts without script errors (headless, Godot 4.7). The owner played it (2026-12-03): aircraft appear and land, building runways works, saving reports success. Not yet checked: loading a save, UI text layout. Phase 2 (calendar and eras) is in progress; see `docs/design/README.md` for the game design, progress, known limitations and next phases.

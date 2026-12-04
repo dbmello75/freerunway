@@ -6,8 +6,14 @@ extends RefCounted
 signal message(text: String)
 signal aircraft_added(ac: Aircraft)
 signal aircraft_removed(ac: Aircraft)
+signal news(date_text: String, lines: Array)
 
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
+## How fast the day clock runs at 1x (game minutes per real second). To be tuned by playing.
+const GAME_MINUTES_PER_SECOND := 15.0
+## Operating hours: without night-flying technology, arrivals only come in daylight.
+const OPEN_MINUTE := 6 * 60
+const CLOSE_MINUTE := 20 * 60
 const MIN_RUNWAY_LEN := 8
 const APPROACH_DISTANCE := 420.0
 const APPROACH_HEIGHT := 70.0
@@ -19,6 +25,9 @@ const AIRLINES := ["AZR", "VNT", "CEU", "NUV", "ASA", "RTA"]
 
 var grid: AirportGrid
 var aircraft_types: Array = []
+var eras: Array = []
+var calendar := GameCalendar.new()
+var night_flights := false  # unlocked later by technology
 var aircraft: Array = []  # Aircraft
 var money: int = 150000
 var minutes: float = 6.0 * 60.0
@@ -28,7 +37,7 @@ var runway_locks := {}  # runway key -> Aircraft
 var stand_reserved := {}  # Vector2i -> Aircraft
 var rng := RandomNumberGenerator.new()
 var spawn_timer: float = 3.0
-var spawn_interval: float = 20.0
+var spawn_interval: float = 12.0
 var costs := {
 	AirportGrid.RUNWAY: 400,
 	AirportGrid.TAXIWAY: 120,
@@ -41,9 +50,10 @@ var _runways_dirty := true
 var _last_warning := ""
 
 
-func _init(p_grid: AirportGrid, p_types: Array, seed_value: int = 0) -> void:
+func _init(p_grid: AirportGrid, p_types: Array, seed_value: int = 0, p_eras: Array = []) -> void:
 	grid = p_grid
 	aircraft_types = p_types
+	eras = p_eras
 	if seed_value != 0:
 		rng.seed = seed_value
 	else:
@@ -81,16 +91,90 @@ func tick(dt: float) -> void:
 
 
 func _step(dt: float) -> void:
-	minutes += dt
+	minutes += dt * GAME_MINUTES_PER_SECOND
 	while minutes >= 24.0 * 60.0:
 		minutes -= 24.0 * 60.0
-		day += 1
+		_end_of_day()
 	spawn_timer -= dt
 	if spawn_timer <= 0.0:
 		spawn_timer = spawn_interval * rng.randf_range(0.7, 1.3)
-		_try_spawn_arrival()
+		if is_open():
+			_try_spawn_arrival()
 	for ac in aircraft.duplicate():
 		_update_aircraft(ac, dt)
+
+
+func is_open() -> bool:
+	return night_flights or (minutes >= OPEN_MINUTE and minutes < CLOSE_MINUTE)
+
+
+# ---------------------------------------------------------------- calendar
+
+## Starts a new game: empty airport plus the starter airport, at the chosen date.
+func start_new_game(start_year: int, months_per_day: int) -> void:
+	load_dict({})
+	calendar.setup(start_year, months_per_day)
+	build_starter_airport()
+
+
+## Aircraft types in service in the given year (all years are inclusive; year_to 0 = no end yet).
+func available_types(year: int) -> Array:
+	return aircraft_types.filter(func(t: Dictionary) -> bool:
+		var from_y := int(t.get("year_from", 0))
+		var to_y := int(t.get("year_to", 0))
+		return year >= from_y and (to_y == 0 or year <= to_y))
+
+
+func era_for(year: int) -> Dictionary:
+	var found := {}
+	for e in eras:
+		var era: Dictionary = e
+		if int(era.get("year", 0)) <= year:
+			found = era
+	return found
+
+
+## Midnight: the calendar jumps forward and a news summary is sent when something changed.
+func _end_of_day() -> void:
+	day += 1
+	var old_year := calendar.year()
+	calendar.advance()
+	var lines := news_between(old_year, calendar.year())
+	if lines.is_empty():
+		message.emit("A new day: %s." % calendar.date_text())
+	else:
+		news.emit(calendar.date_text(), lines)
+
+
+## What changed between two years: new era, aircraft entering and leaving service.
+func news_between(old_year: int, new_year: int) -> Array:
+	var lines: Array = []
+	if new_year <= old_year:
+		return lines
+	var old_era := era_for(old_year)
+	var new_era := era_for(new_year)
+	if not new_era.is_empty() and new_era.get("id") != old_era.get("id"):
+		lines.append("A new chapter begins: %s." % str(new_era.name))
+	for tt in aircraft_types:
+		var t: Dictionary = tt
+		var from_y := int(t.get("year_from", 0))
+		var to_y := int(t.get("year_to", 0))
+		if from_y > old_year and from_y <= new_year and (to_y == 0 or to_y >= new_year):
+			lines.append("New aircraft in service: %s (%s)." % [str(t.name), _capacity_text(t)])
+		if to_y != 0 and to_y >= old_year and to_y < new_year and from_y <= old_year:
+			lines.append("Retired: %s." % str(t.name))
+	return lines
+
+
+static func _capacity_text(t: Dictionary) -> String:
+	var parts: Array = []
+	var pax := int(t.get("passengers", 0))
+	var pkg := int(t.get("packages", 0))
+	if pax > 0:
+		parts.append("%d passengers" % pax)
+	if pkg > 0:
+		parts.append("%d package%s" % [pkg, "" if pkg == 1 else "s"])
+	return ", ".join(parts)
 
 
 # ---------------------------------------------------------------- building
@@ -200,7 +284,9 @@ func _has_taxi_neighbor(c: Vector2i) -> bool:
 
 
 func _try_spawn_arrival() -> void:
-	if aircraft_types.is_empty():
+	var types := available_types(calendar.year())
+	if types.is_empty():
+		_warn("No aircraft in service in %d yet." % calendar.year())
 		return
 	var runways := valid_runways()
 	if runways.is_empty():
@@ -218,7 +304,7 @@ func _try_spawn_arrival() -> void:
 		var plan := _plan_arrival(cells_list)
 		if plan.is_empty():
 			continue
-		_spawn_arrival(r, cells_list, plan)
+		_spawn_arrival(r, cells_list, plan, types)
 		_last_warning = ""
 		return
 	if any_free_runway:
@@ -243,8 +329,8 @@ func _plan_arrival(cells_list: Array) -> Dictionary:
 	return {}
 
 
-func _spawn_arrival(rw: Dictionary, cells_list: Array, plan: Dictionary) -> void:
-	var t: Dictionary = aircraft_types[rng.randi() % aircraft_types.size()]
+func _spawn_arrival(rw: Dictionary, cells_list: Array, plan: Dictionary, types: Array) -> void:
+	var t: Dictionary = types[rng.randi() % types.size()]
 	var ac := Aircraft.new()
 	ac.id = _next_id
 	_next_id += 1
@@ -454,6 +540,7 @@ func to_dict() -> Dictionary:
 		"minutes": minutes,
 		"day": day,
 		"stats": stats.duplicate(),
+		"calendar": calendar.to_dict(),
 		"grid": {"w": grid.width, "h": grid.height, "cells": cells_out},
 	}
 
@@ -473,6 +560,8 @@ func load_dict(d: Dictionary) -> void:
 	day = int(d.get("day", 1))
 	var s: Dictionary = d.get("stats", {})
 	stats = {"landed": int(s.get("landed", 0)), "departed": int(s.get("departed", 0))}
+	# Saves from version 1 have no calendar: they continue from January 1919, 1 month per day.
+	calendar.load_dict(d.get("calendar", {}))
 	spawn_timer = 3.0
 	_last_warning = ""
 

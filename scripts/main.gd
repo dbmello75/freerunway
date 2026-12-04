@@ -34,8 +34,10 @@ func _ready() -> void:
 	_make_environment()
 
 	grid = AirportGrid.new(64, 64)
-	sim = Simulation.new(grid, _load_aircraft_types())
+	var eras := _load_json_array("res://data/eras.json")
+	sim = Simulation.new(grid, _load_json_array("res://data/aircraft.json"), 0, eras)
 	sim.message.connect(_on_message)
+	sim.news.connect(_on_news)
 	sim.aircraft_added.connect(_on_aircraft_added)
 	sim.aircraft_removed.connect(_on_aircraft_removed)
 
@@ -54,12 +56,14 @@ func _ready() -> void:
 	hud.save_requested.connect(_save)
 	hud.load_requested.connect(_load)
 	hud.new_game_requested.connect(_new_game)
+	hud.start_requested.connect(_start_game)
+	hud.set_eras(eras)
 
 	sim.build_starter_airport()
 	camera_rig.focus_on(AirportGrid.cell_to_world(Vector2i(31, 32)))
 	hud.set_tool(TOOL_SELECT)
-	hud.set_speed(1.0)
-	hud.show_message("Welcome! You start with a small airport.")
+	_set_speed(0.0)
+	hud.show_start(false)
 
 
 func _make_environment() -> void:
@@ -90,14 +94,13 @@ func _make_environment() -> void:
 	add_child(sun)
 
 
-func _load_aircraft_types() -> Array:
-	var path := "res://data/aircraft.json"
+func _load_json_array(path: String) -> Array:
 	if not FileAccess.file_exists(path):
-		push_error("Aircraft data file not found: " + path)
+		push_error("Data file not found: " + path)
 		return []
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(data) != TYPE_ARRAY:
-		push_error("Invalid aircraft.json")
+		push_error("Invalid data file (expected a list): " + path)
 		return []
 	return data
 
@@ -173,6 +176,8 @@ func _tool_tile_type() -> int:
 # ---------------------------------------------------------------- input
 
 func _unhandled_input(event: InputEvent) -> void:
+	if hud.is_start_open():
+		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT:
@@ -230,6 +235,10 @@ func _on_message(text: String) -> void:
 	hud.show_message(text)
 
 
+func _on_news(date_text: String, lines: Array) -> void:
+	hud.show_news(date_text, lines)
+
+
 func _on_aircraft_added(ac: Aircraft) -> void:
 	var v := AircraftView.new()
 	add_child(v)
@@ -261,6 +270,12 @@ func _load() -> void:
 
 
 func _new_game() -> void:
-	sim.load_dict({})
-	sim.build_starter_airport()
-	hud.show_message("New game started.")
+	_set_speed(0.0)
+	hud.show_start(true)
+
+
+func _start_game(start_year: int, months_per_day: int) -> void:
+	sim.start_new_game(start_year, months_per_day)
+	_set_speed(1.0)
+	hud.show_message("Welcome to %s! Each game day moves history forward by %s." % [
+		sim.calendar.date_text(), GameCalendar.period_text(months_per_day)])
