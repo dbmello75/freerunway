@@ -24,7 +24,7 @@
 
 ## What the project is
 
-**FreeRunway**: an open source **3D** airport building and management game, inspired by *Sky Haven Tycoon* (a Real Welders game that was abandoned and full of bugs). Made as a hobby, but meant to have a community.
+**FreeRunway**: an open source **3D** airport building and management game, inspired by *Sky Haven Tycoon* (a Real Welders game that players consider abandoned, with many bugs never fixed). Made as a hobby, but meant to have a community.
 
 Important legal rules:
 - **Never copy** anything from Sky Haven: name, art, models, sounds, text, identical UI or code. Only the idea/genre (game mechanics are not copyrightable).
@@ -51,7 +51,7 @@ Important legal rules:
 
 ## Architecture (rules that must not be broken)
 
-Sky Haven died because its architecture made every change hard and caused bugs. Therefore:
+Sky Haven players complain about bugs that were never fixed. To keep FreeRunway easy to change and fix:
 
 1. **Simulation separated from graphics.** `scripts/sim/` is pure logic (`RefCounted`, no nodes, no rendering). `scripts/view/` only draws what the simulation says. The view never changes simulation state directly — it calls `Simulation` methods.
 2. **Save/load from the start.** All new simulation state goes into `Simulation.to_dict()` / `load_dict()`. Bump `SAVE_VERSION` when the format changes and keep compatibility with old saves when possible.
