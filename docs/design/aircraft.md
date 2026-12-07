@@ -30,13 +30,13 @@
 
 ## Flight cycle (current, phase 1)
 
-1. **Approach:** spawns in the air, aligned with the runway, ~420 m away and 70 m high. Only spawns if there is a free runway and a free stand reachable by taxiway.
+1. **Approach:** spawns in the air, aligned with the runway, always from the same side, ~420 m away and 70 m high. Only spawns if there is a free runway and a free stand reachable by taxiway.
 2. **Landing:** touches down at the threshold and brakes until the chosen exit (preferably after 45% of the runway).
 3. **Taxi to the stand.**
 4. **Boarding:** waits `boarding_time` seconds. Pays the `fee` when parking.
 5. **Taxi to the runway**, stopping at the last taxiway tile (holding point).
 6. **Waits for the runway to be free** (one aircraft per runway at a time; waiting departures have priority over new arrivals).
-7. **Lines up** at the nearest threshold, **takes off** and **climbs** until it disappears. Pays half the fee on takeoff.
+7. **Lines up** at the start of the runway (backtracking along it if needed), **takes off** and **climbs** until it disappears. Pays half the fee on takeoff. All landings and takeoffs use the runway in the same direction (from its first tile); choosing the direction (wind) may come later.
 
 ## Not now (backlog)
 

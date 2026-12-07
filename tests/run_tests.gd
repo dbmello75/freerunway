@@ -19,6 +19,7 @@ func _init() -> void:
 		_test_night_closed,
 		_test_calendar_save_load,
 		_test_real_data_files,
+		_test_same_runway_direction,
 	]
 	for test in tests:
 		# A script error stops a test early; a test that checked nothing counts as a failure.
@@ -211,3 +212,24 @@ func _test_real_data_files() -> void:
 	for e in eras:
 		if bool(e.get("start_option", false)):
 			_check(sim.available_types(int(e.year)).size() > 0, "aircraft exist when starting in %d" % int(e.year))
+
+
+func _test_same_runway_direction() -> void:
+	print("All aircraft use the runway in the same direction")
+	var grid := AirportGrid.new(30, 30)
+	var sim := Simulation.new(grid, _types(), 4242)
+	_small_airport(grid)
+	var headings := {}
+	var takeoff_headings := {}
+	sim.aircraft_added.connect(func(ac: Aircraft) -> void: headings[snappedf(ac.heading, 0.01)] = true)
+	for i in 40000:
+		sim.tick(0.05)
+		for ac in sim.aircraft:
+			var a: Aircraft = ac
+			if a.state == Aircraft.State.CLIMB:
+				takeoff_headings[snappedf(a.heading, 0.01)] = true
+		if sim.stats.departed >= 4:
+			break
+	_check(sim.stats.landed >= 4, "several aircraft landed (%d)" % sim.stats.landed)
+	_check(headings.size() == 1, "all arrivals come from the same side")
+	_check(takeoff_headings.size() == 1 and takeoff_headings.keys() == headings.keys(), "takeoffs go in the same direction as landings")

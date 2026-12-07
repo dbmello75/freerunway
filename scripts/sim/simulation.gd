@@ -298,9 +298,8 @@ func _try_spawn_arrival() -> void:
 		if runway_locks.has(r.key) or _runway_has_waiting(r.key):
 			continue
 		any_free_runway = true
+		# All aircraft use the runway in the same direction: land at the first cell.
 		var cells_list: Array = r.cells.duplicate()
-		if rng.randf() < 0.5:
-			cells_list.reverse()
 		var plan := _plan_arrival(cells_list)
 		if plan.is_empty():
 			continue
@@ -374,17 +373,10 @@ func _plan_departure(ac: Aircraft, from_cell: Vector2i) -> bool:
 	var r: Dictionary = runway_of[entry]
 	var rcells: Array = r.cells
 	var idx := rcells.find(entry)
-	var lineup: Array
-	var takeoff: Array
-	if idx <= (rcells.size() - 1) / 2.0:
-		lineup = rcells.slice(0, idx + 1)
-		lineup.reverse()
-		takeoff = rcells.slice(1)
-	else:
-		lineup = rcells.slice(idx)
-		var rev: Array = rcells.duplicate()
-		rev.reverse()
-		takeoff = rev.slice(1)
+	# Same direction as landings: go back along the runway to the first cell, then take off.
+	var lineup: Array = rcells.slice(0, idx + 1)
+	lineup.reverse()
+	var takeoff: Array = rcells.slice(1)
 	ac.runway_key = r.key
 	ac.runway_cells = rcells.duplicate()
 	ac.plan_lineup = _to_world(lineup)
