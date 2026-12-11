@@ -21,6 +21,7 @@
 - The agent usually **cannot see the game screen**. Run the game/tests from the terminal and read the errors; for visual things, ask him to look and describe it (or send a screenshot).
 - Before big changes, explain the plan in a few lines. Afterwards, say what changed and **what he should test**.
 - Make small commits with clear messages (in English). Only push when he asks or agrees.
+- **All changes go through pull requests** (decided 2026-12-11: more than one person works on the project). Never commit or push directly to `main`: pull `main`, create a branch (`feature/...`, `fix/...`, `docs/...`), push the branch and open a PR with `gh pr create`, explaining what changed and what to test. The owner reviews and merges.
 
 ## What the project is
 
